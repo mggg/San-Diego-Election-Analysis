@@ -12,7 +12,7 @@
 import { renderHistogram } from './charts/histogram.js';
 import { renderBubble } from './charts/bubble.js';
 import { renderSlate } from './charts/slate.js';
-import { renderCrossRun } from './charts/crossrun.js';
+import { renderCrossRun, renderCapIndex } from './charts/crossrun.js';
 import { renderAvailability } from './charts/availability.js';
 import { emptyState, reducedMotion } from './charts/axes.js';
 
@@ -1014,6 +1014,77 @@ async function mountRun(section, manifest, cache) {
     draw();
   }
 
+  /*
+   * The ballot-length index's container, made here rather than in the template
+   * because only a section with a variant axis has one. It sits under the focal
+   * figures, in the same tab, so it is read against them.
+   */
+  const capIndexNode = (() => {
+    if (variants.length < 2) return null;
+    const pane = d3.select(section).select(`#${slug}-focal`);
+    if (pane.empty()) return null;
+    const existing = pane.select('div.cap-index-chart');
+    return (existing.empty()
+      ? pane.append('div').attr('class', 'chart cap-index-chart mt-4')
+      : existing).node();
+  })();
+
+  /*
+   * Mean seats per (variant, model) for the contest on show, minus Full.
+   *
+   * The contest is matched by label across the variants under the bloc model on
+   * show, so "1 X 6 STV" under Full is compared with "1 X 6 STV" under every
+   * cap. The first variant the outline declares is the base (Full ballots).
+   */
+  function capIndexSeries(selected, models, slateId) {
+    const shownVariants = visibleVariants();
+    const sameContest = (s) => s.label === selected.label
+      && (!blocModels.length || (s.source && s.source.blocModel) === state.blocModel);
+    const byVariant = new Map(systems.filter(sameContest).map((s) => [s.source.variant, s.source]));
+    const meanSeats = (source, modeId) => {
+      const base = bundles.get(source.run);
+      const rows = (base && base.slateSeats || []).filter((r) => r.system === source.system
+        && r.slate === slateId && r.mode === modeId
+        && (r.numDistricts === undefined || r.numDistricts === source.numDistricts)
+        && (r.winners === undefined || r.winners === source.winners));
+      const plans = d3.sum(rows, (r) => r.plans);
+      return plans ? d3.sum(rows, (r) => r.seats * r.plans) / plans : null;
+    };
+    const baseSource = byVariant.get(shownVariants[0] && shownVariants[0].id);
+    if (!baseSource) return { variants: [], series: [] };
+    const series = models.map((model) => {
+      const full = meanSeats(baseSource, model.id);
+      if (full === null) return null;
+      const points = shownVariants
+        .filter((v) => byVariant.has(v.id))
+        .map((v) => ({ variant: v.id, mean: meanSeats(byVariant.get(v.id), model.id) }))
+        .filter((p) => p.mean !== null)
+        .map((p) => ({ ...p, delta: p.mean - full }));
+      return { model, points };
+    }).filter(Boolean);
+    return { variants: shownVariants.filter((v) => byVariant.has(v.id)), series };
+  }
+
+  function drawCapIndex(selected, view) {
+    if (!capIndexNode) return;
+    const container = d3.select(capIndexNode);
+    try {
+      const { variants: shown, series } = capIndexSeries(selected, view.models, view.slate.id);
+      renderCapIndex(container, manifest, {
+        variants: shown,
+        series,
+        current: state.variant,
+        slate: view.slate,
+        system: selected,
+        axisLabel: `${entry.variantLabel || 'Variant'}: most candidates a voter may rank`,
+        onSelect: switchVariant,
+      });
+    } catch (error) {
+      emptyState(container, `Could not draw this chart: ${error.message}`);
+      console.error(error);
+    }
+  }
+
   function draw() {
     // Resolve the selection once, so a chart takes plain lists and never has to
     // reach back into the control state.
@@ -1096,6 +1167,7 @@ async function mountRun(section, manifest, cache) {
         console.error(error);
       }
     });
+    drawCapIndex(selected, view);
   }
 
   const pair = d3.select(section).select(`[data-one-group="${slug}"]`);

@@ -356,3 +356,173 @@ export function renderCrossRun(container, manifest, view) {
   else axisWrap.attr('transform', axisAt);
   drawSeatAxis(axisWrap, x, ticks, 0, 'Share of seats won, by decile', (v) => `${v}%`);
 }
+
+/*
+ * Ballot-length index: how far each cap moves a slate's seats away from Full.
+ *
+ * The cap runs differ from the full-ballot run by fractions of a seat -- a few
+ * elections in a thousand -- which no histogram can show, so this draws the
+ * difference itself. Full ballots are the base, fixed at zero; every other
+ * point is (mean seats under that cap) - (mean seats under Full) for the same
+ * contest, slate and voter model. Above the line the cap helps the slate, below
+ * it hurts. One line per voter model on show, in that model's colour.
+ *
+ * `series` is built in report.js from the section's composition (every variant
+ * of the selected contest under the bloc model on show); this only draws it.
+ * Clicking a point moves the section's Ballot length toggle to that cap.
+ */
+const INDEX_PANEL = { width: 620, height: 210 };
+const INDEX_MARGIN = { top: 26, right: 92, bottom: 40, left: 58 };
+// Smallest half-span of the y axis, in seats. Without a floor a section where
+// every cap is exactly Full would divide by zero, and one where they differ by
+// a single election would be stretched to look like a landslide.
+const INDEX_MIN_SPAN = 0.01;
+
+export function renderCapIndex(container, manifest, spec) {
+  const { variants, series, current, slate, system, onSelect, axisLabel } = spec;
+  if (!series.length || variants.length < 2) {
+    emptyState(container, 'No ballot-length runs to compare for this selection.');
+    return;
+  }
+  clearEmptyState(container);
+
+  const palette = manifest.palette;
+  const tooltip = makeTooltip();
+  const { width, height } = INDEX_PANEL;
+  const margin = INDEX_MARGIN;
+  const innerWidth = width - margin.left - margin.right;
+  const innerHeight = height - margin.top - margin.bottom;
+  const fmtDelta = (v) => (Math.abs(v) < 5e-5 ? '0' : d3.format('+.3f')(v));
+  const fmtSeats = d3.format('.3f');
+
+  const extent = d3.max(series, (s) => d3.max(s.points, (p) => Math.abs(p.delta))) || 0;
+  const span = Math.max(INDEX_MIN_SPAN, extent * 1.15);
+  const y = d3.scaleLinear().domain([-span, span]).range([innerHeight, 0]).nice(6);
+  const x = d3.scalePoint().domain(variants.map((v) => v.id)).range([0, innerWidth]).padding(0.3);
+  const labelOf = new Map(variants.map((v) => [v.id, v.label]));
+
+  const svg = ensure(container, 'svg', 'cap-index')
+    .attr('viewBox', `0 0 ${width} ${height}`)
+    .attr('role', 'img')
+    .attr('aria-label', `${slate.label} seats under each ballot-length cap, relative to full ballots, ${system.label}`);
+  svg.style('max-width', `${width * 1.6}px`).style('margin', '0 auto');
+  const panel = ensure(svg, 'g', 'panel').attr('transform', `translate(${margin.left},${margin.top})`);
+
+  ensure(panel, 'text', 'panel-title')
+    .attr('x', innerWidth / 2).attr('y', -10).attr('text-anchor', 'middle')
+    .text(`${system.label}: ${slate.label} seats relative to Full ballots`);
+
+  // The selected cap, as a pale band behind everything else.
+  const band = Math.min(28, x.step() * 0.8);
+  const sel = ensure(panel, 'rect', 'index-current')
+    .attr('y', 0).attr('height', innerHeight).attr('width', band)
+    .attr('rx', 3).attr('fill', 'var(--sd-gold-soft)');
+  (sel.attr('x') ? motion(sel) : sel).attr('x', x(current) - band / 2);
+
+  const ticks = y.ticks(5);
+  ensure(panel, 'g', 'gridlines').selectAll('line')
+    .data(ticks.filter((t) => t !== 0), (d) => d)
+    .join('line')
+    .attr('class', 'gridline')
+    .attr('x1', 0).attr('x2', innerWidth)
+    .call((s) => motion(s).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)));
+
+  motion(ensure(panel, 'g', 'count-axis').classed('axis', true))
+    .call(d3.axisLeft(y).tickValues(ticks).tickFormat(fmtDelta).tickSizeOuter(0));
+  ensure(panel, 'text', 'y-label')
+    .classed('axis-label', true)
+    .attr('transform', 'rotate(-90)')
+    .attr('x', -innerHeight / 2).attr('y', -46).attr('text-anchor', 'middle')
+    .text('Seats vs Full');
+
+  ensure(panel, 'g', 'seat-axis')
+    .classed('axis', true)
+    .attr('transform', `translate(0,${innerHeight})`)
+    .call(d3.axisBottom(x).tickFormat((id) => labelOf.get(id)).tickSizeOuter(0));
+  ensure(panel, 'text', 'x-label')
+    .classed('axis-label', true)
+    .attr('x', innerWidth / 2).attr('y', innerHeight + 32).attr('text-anchor', 'middle')
+    .text(axisLabel || 'Ballot length');
+
+  // The base: Full ballots, drawn heavier than any gridline.
+  const zero = ensure(panel, 'line', 'index-zero')
+    .attr('x1', 0).attr('x2', innerWidth)
+    .attr('stroke', 'var(--sd-ink)').attr('stroke-width', 1.2);
+  motion(zero).attr('y1', y(0)).attr('y2', y(0));
+
+  // Which way is which, in words, so the sign never has to be decoded.
+  ensure(panel, 'text', 'index-up')
+    .attr('class', 'index-up axis-label')
+    .attr('x', 4).attr('y', 10).attr('fill', 'var(--sd-gray)')
+    .text(`▲ more ${slate.label} seats than Full`);
+  ensure(panel, 'text', 'index-down')
+    .attr('class', 'index-down axis-label')
+    .attr('x', 4).attr('y', innerHeight - 5).attr('fill', 'var(--sd-gray)')
+    .text(`▼ fewer ${slate.label} seats than Full`);
+
+  const line = d3.line().x((p) => x(p.variant)).y((p) => y(p.delta));
+  const colour = (s) => palette[s.model.id] || '#898781';
+
+  ensure(panel, 'g', 'index-lines').selectAll('path.index-line')
+    .data(series, (s) => s.model.id)
+    .join((enter) => enter.append('path').attr('class', 'index-line').attr('d', (s) => line(s.points)))
+    .attr('fill', 'none')
+    .attr('stroke', colour)
+    .attr('stroke-width', 2)
+    .attr('stroke-linejoin', 'round')
+    .attr('stroke-dasharray', (s) => (s.model.pooled ? '4 3' : null))
+    .call((s) => motion(s).attr('d', (d) => line(d.points)));
+
+  const points = series.flatMap((s) => s.points.map((p) => ({ ...p, model: s.model, key: `${s.model.id}-${p.variant}` })));
+  ensure(panel, 'g', 'index-points').selectAll('circle.index-point')
+    .data(points, (p) => p.key)
+    .join((enter) => enter.append('circle').attr('class', 'index-point')
+      .attr('cx', (p) => x(p.variant)).attr('cy', (p) => y(p.delta)))
+    .attr('fill', (p) => palette[p.model.id] || '#898781')
+    .attr('stroke', 'var(--sd-ink)')
+    .attr('stroke-width', 0.9)
+    .style('cursor', 'pointer')
+    .call((s) => motion(s)
+      .attr('cx', (p) => x(p.variant)).attr('cy', (p) => y(p.delta))
+      .attr('r', (p) => (p.variant === current ? 5.5 : 4)));
+
+  // Hit targets: one column per cap, wider than any marker, reporting every
+  // model at that cap at once so near-identical points never hide each other.
+  ensure(panel, 'g', 'index-hits').selectAll('rect')
+    .data(variants, (v) => v.id)
+    .join('rect')
+    .attr('x', (v) => x(v.id) - x.step() / 2).attr('width', x.step())
+    .attr('y', 0).attr('height', innerHeight)
+    .attr('fill', 'transparent')
+    .style('cursor', 'pointer')
+    .on('mousemove', (event, v) => {
+      const rows = series.map((s) => {
+        const p = s.points.find((q) => q.variant === v.id);
+        if (!p) return '';
+        return `<br>${s.model.label}: ${fmtSeats(p.mean)} seats `
+          + `(${v.id === variants[0].id ? 'base' : `${fmtDelta(p.delta)} vs Full`})`;
+      }).join('');
+      const head = v.id === variants[0].id ? 'Full ballots' : `Ranking capped at ${v.label}`;
+      tooltip.show(event, `<strong>${head}</strong><br>${system.label} · mean ${slate.label} seats${rows}`
+        + (v.id === current ? '' : '<br><em>Click to view this cap</em>'));
+    })
+    .on('mouseleave', () => tooltip.hide())
+    .on('click', (event, v) => { tooltip.hide(); if (v.id !== current) onSelect(v.id); });
+
+  // Direct labels at the right end, nudged apart so equal end values stay legible.
+  const last = variants[variants.length - 1].id;
+  const ends = series
+    .map((s) => ({ model: s.model, p: s.points.find((q) => q.variant === last) }))
+    .filter((e) => e.p)
+    .map((e) => ({ ...e, y: y(e.p.delta) }))
+    .sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i += 1) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 11);
+  ensure(panel, 'g', 'index-labels').selectAll('text')
+    .data(ends, (e) => e.model.id)
+    .join('text')
+    .attr('class', 'axis-label')
+    .attr('x', x(last) + 9)
+    .attr('dominant-baseline', 'middle')
+    .text((e) => `${e.model.label} ${fmtDelta(e.p.delta)}`)
+    .call((s) => motion(s).attr('y', (e) => e.y));
+}
