@@ -1,0 +1,7 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "san-diego-election-report",
+	"compatibility_date": "2026-11-30"
+	// SITE_PASSWORD is a secret: `npx wrangler secret put SITE_PASSWORD`, or the
+	// dashboard's Settings > Variables and Secrets. Never put it in this file.
+}

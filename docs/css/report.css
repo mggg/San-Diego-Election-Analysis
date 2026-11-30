@@ -625,10 +625,8 @@ footer {
 .generated { font-size: .8rem; color: var(--sd-gray); }
 
 /* --------------------------------------------------------------- sign-in --
-   html.gated is set by the inline script in <head> on the published page and
-   lifted by report.js once the reader holds an unexpired sign-in token (see
-   AUTH_ENDPOINT there), so the report never shows before sign-in. */
-html.gated body > *:not(.signin-cover) { visibility: hidden; }
+   The login page the site's server hook (site/src/hooks.server.ts) sends
+   readers to before they have the password. */
 .signin-cover {
   position: fixed;
   inset: 0;

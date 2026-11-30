@@ -1,0 +1,10 @@
+services:
+  site:
+    build:
+      context: ..
+      dockerfile: site/Dockerfile
+    ports:
+      - "8787:8787"
+    environment:
+      # Read from site/.env (gitignored), the same file `npm run dev` uses.
+      SITE_PASSWORD: ${SITE_PASSWORD:?Set SITE_PASSWORD in site/.env}

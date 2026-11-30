@@ -143,7 +143,8 @@ uv run python -m http.server -d docs 8000
 ```
 
 then open <http://localhost:8000>. (Opening the file directly shows a message
-saying this rather than failing silently.)
+saying this rather than failing silently.) Served this way there is no
+password; the password lives in the site below.
 
 #### What is generated and what is written by hand
 
@@ -157,8 +158,35 @@ saying this rather than failing silently.)
 
 Adding a run therefore changes `manifest.json`, not any HTML.
 
-`docs/` is what GitHub Pages serves (**Settings → Pages → branch `main`, folder
-`/docs`**), so it is committed rather than ignored.
+#### Publishing: the password-protected site
+
+`site/` is a small SvelteKit app that publishes `docs/` on Cloudflare Workers
+behind one shared password (`SITE_PASSWORD`). `src/hooks.server.ts` sends anyone
+without the sign-in cookie to `/login`. The page, `data/` and `assets/` are
+compiled into the Worker (`src/routes/[...file]/+server.ts`) rather than served
+as static files, because Cloudflare serves static files without running the
+hook. Only `docs/css`, `docs/js` and `docs/fonts` are public: `npm run static`
+copies them into `site/static/` before every dev run and build. Nothing in
+`docs/` changes for this, so rebuild the report as usual and redeploy.
+
+Put `SITE_PASSWORD=...` in `site/.env` (gitignored), then from `site/`:
+
+| | |
+| --- | --- |
+| `make dev` | Vite dev server, <http://localhost:5173> |
+| `make preview` | The built Worker under workerd, <http://localhost:8787> |
+| `make up` / `make down` | The same as `preview`, in Docker (`compose.yaml`) |
+| `make check` | Type-check |
+| `make deploy` | Build and deploy (first `npx wrangler login`) |
+
+Set the password on Cloudflare once with `npx wrangler secret put SITE_PASSWORD`,
+or under the Worker's **Settings → Variables and Secrets**. Changing it signs
+everyone out. To deploy on every push instead, connect the repo under **Workers
+& Pages → Create → Import a repository**, with root directory `site`, build
+command `npm run build`, and deploy command `npx wrangler deploy`.
+
+`docs/` is committed rather than ignored. **This repo is public**, so anything
+committed under `docs/` can be read on GitHub whatever the password is.
 
 ## Configuration
 

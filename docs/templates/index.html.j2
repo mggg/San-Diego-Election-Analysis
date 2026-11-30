@@ -11,15 +11,6 @@
   <title>San Diego City Council Election Analysis</title>
   <meta name="description" content="DDRI analysis of alternative electoral systems and representation outcomes for San Diego City Council.">
 
-  {# Hides the report until js/report.js has a valid sign-in (see AUTH_ENDPOINT
-     there). Inline in <head> so nothing paints before it; skipped locally,
-     where the page never asks for a password. #}
-  <script>
-    if (location.protocol !== 'file:' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
-      document.documentElement.classList.add('gated');
-    }
-  </script>
-
   {# Pinned by version and by SRI hash -- see CDN_STYLESHEETS in report_generator.
      The fonts stay local so no reader's address reaches Google for them. #}
   {% for asset in stylesheets %}

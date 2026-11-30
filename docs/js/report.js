@@ -28,135 +28,10 @@ const RENDERERS = {
 // How long the Seat outcomes tab takes to cross-fade between its two views.
 const VIEW_FADE_MS = 220;
 
-/*
- * The sign-in gate.
- *
- * The published page opens behind a sign-in cover. A password is exchanged for
- * an access token at the site's Netlify Function (POST /api/token, which checks
- * it against APP_PASSWORD and rate-limits guesses), and the token is kept in
- * this browser until it expires, so a returning reader is not asked again. How
- * long that is comes from the function's TOKEN_TTL_SECONDS.
- *
- * Set AUTH_ENDPOINT to the function's full address, e.g.
- * https://<site>.netlify.app/api/token -- or just '/api/token' when the report
- * itself is served from that Netlify site. Left empty, there is no gate.
- * Served from this machine (localhost) the page never asks for a password.
- *
- * This hides the report rather than securing it: the data files under data/
- * are still public at their own addresses.
- */
-const AUTH_ENDPOINT = 'https://ddri-sd-api.netlify.app/api/token';
-const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
-const GATED = Boolean(AUTH_ENDPOINT) && !LOCAL_HOSTS.has(location.hostname);
-const TOKEN_KEY = 'sd-report-token';
-
-/** The stored access token, or null when there is none or it has expired. */
-function storedToken() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(TOKEN_KEY) || 'null');
-    return saved && saved.token && saved.expires > Date.now() ? saved.token : null;
-  } catch {
-    return null;
-  }
-}
-
-function saveToken(token, expires) {
-  try { localStorage.setItem(TOKEN_KEY, JSON.stringify({ token, expires })); } catch { /* private mode */ }
-}
-
-/**
- * When a token response expires, in epoch milliseconds.
- *
- * Read from expires_at (ISO date or epoch seconds/ms), else expires_in
- * (seconds), else the JWT's own exp claim; an hour if none of them parse.
- */
-function expiryOf(body, token) {
-  const at = body.expires_at;
-  if (typeof at === 'number') return at < 1e12 ? at * 1000 : at;
-  if (typeof at === 'string' && !Number.isNaN(Date.parse(at))) return Date.parse(at);
-  if (Number(body.expires_in) > 0) return Date.now() + Number(body.expires_in) * 1000;
-  try {
-    const claims = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-    if (Number(claims.exp) > 0) return claims.exp * 1000;
-  } catch { /* not a readable JWT */ }
-  return Date.now() + 60 * 60 * 1000;
-}
-
 const json = (path) => fetch(path).then((r) => {
   if (!r.ok) throw new Error(`${path}: ${r.status}`);
   return r.json();
 });
-
-/** What to tell the reader for a refused sign-in, by the function's status. */
-function signInError(status, body) {
-  if (status === 401) return 'That password is not correct.';
-  if (status === 429) return 'Too many attempts. Wait a minute and try again.';
-  if (status === 500) return 'Sign-in is not set up on the server yet.';
-  return body.error_description || body.message || 'Sign-in failed. Try again.';
-}
-
-/*
- * The sign-in cover. Resolves once the function has issued a token and it is
- * stored; the report stays hidden (html.gated) until then.
- */
-function signIn() {
-  return new Promise((resolve) => {
-    const cover = d3.select('body').append('div')
-      .attr('class', 'signin-cover')
-      .attr('role', 'dialog')
-      .attr('aria-modal', 'true')
-      .attr('aria-labelledby', 'signin-title');
-    const card = cover.append('form').attr('class', 'signin-card').attr('novalidate', true);
-    card.append('h1').attr('id', 'signin-title').text('San Diego Election Analysis');
-    card.append('p').attr('class', 'signin-lede')
-      .text('This report is private. Enter the password to continue.');
-    card.append('label').attr('for', 'signin-password').text('Password');
-    const input = card.append('input')
-      .attr('id', 'signin-password')
-      .attr('type', 'password')
-      .attr('autocomplete', 'current-password')
-      .attr('required', true);
-    const error = card.append('p').attr('class', 'signin-error').attr('role', 'alert');
-    const button = card.append('button').attr('type', 'submit').attr('class', 'btn signin-submit')
-      .text('Sign in');
-    input.node().focus();
-
-    card.on('submit', async (event) => {
-      event.preventDefault();
-      const password = input.property('value');
-      if (!password) { error.text('Enter the password.'); return; }
-      button.attr('disabled', true).text('Signing in…');
-      error.text('');
-      try {
-        // Form-encoded, which the function accepts, so a cross-origin call is a
-        // simple request with no CORS preflight.
-        const response = await fetch(AUTH_ENDPOINT, {
-          method: 'POST',
-          body: new URLSearchParams({ password }),
-        });
-        const body = await response.json().catch(() => ({}));
-        const token = body.access_token || body.token;
-        if (!response.ok || !token) {
-          error.text(signInError(response.status, body));
-          input.property('value', '').node().focus();
-          return;
-        }
-        saveToken(token, expiryOf(body, token));
-        cover.remove();
-        resolve();
-      } catch {
-        error.text('Could not reach the sign-in service. Check your connection and try again.');
-      } finally {
-        button.attr('disabled', null).text('Sign in');
-      }
-    });
-  });
-}
-
-/** Show the report: lifts the cover the inline script in <head> put up. */
-function unlock() {
-  document.documentElement.classList.remove('gated');
-}
 
 /**
  * The parameters this run was simulated under, in the margin beside its figures.
@@ -1439,8 +1314,6 @@ async function mountRun(section, manifest, cache) {
 }
 
 async function main() {
-  if (GATED && !storedToken()) await signIn();
-  unlock();
   let manifest;
   try {
     manifest = await json('data/manifest.json');

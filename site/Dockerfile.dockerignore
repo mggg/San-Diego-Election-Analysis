@@ -1,0 +1,11 @@
+# The build context is the repo root; send only what the image needs.
+*
+!docs
+!site
+site/node_modules
+site/.svelte-kit
+site/.wrangler
+site/static
+site/.env
+site/.env.*
+site/.dev.vars*
