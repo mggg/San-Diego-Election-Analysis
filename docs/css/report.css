@@ -623,3 +623,51 @@ footer {
   border-top: 3px solid var(--sd-gold) !important;
 }
 .generated { font-size: .8rem; color: var(--sd-gray); }
+
+/* --------------------------------------------------------------- sign-in --
+   html.gated is set by the inline script in <head> on the published page and
+   lifted by report.js once the reader holds an unexpired sign-in token (see
+   AUTH_ENDPOINT there), so the report never shows before sign-in. */
+html.gated body > *:not(.signin-cover) { visibility: hidden; }
+.signin-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--sd-light);
+}
+.signin-card {
+  width: 100%;
+  max-width: 24rem;
+  padding: 2rem 1.75rem;
+  background: #fff;
+  border: 1px solid var(--sd-gray-light);
+  border-top: 4px solid var(--sd-red);
+  border-radius: .5rem;
+  box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .08);
+  font-family: "Source Sans Pro", sans-serif;
+}
+.signin-card h1 { font-size: 1.35rem; color: var(--sd-red-dark); margin-bottom: .5rem; }
+.signin-lede { color: var(--sd-gray); margin-bottom: 1.25rem; }
+.signin-card label { display: block; font-weight: 600; color: var(--sd-ink); margin-bottom: .35rem; }
+.signin-card input {
+  width: 100%;
+  padding: .55rem .7rem;
+  border: 1px solid var(--sd-gray-light);
+  border-radius: .35rem;
+  font-size: 1rem;
+}
+.signin-card input:focus { outline: 2px solid var(--sd-gold); outline-offset: 1px; border-color: var(--sd-ink); }
+.signin-error { min-height: 1.25rem; margin: .5rem 0; color: var(--sd-red); font-size: .9rem; }
+.signin-submit {
+  width: 100%;
+  background: var(--sd-red);
+  border-color: var(--sd-red);
+  color: #fff;
+  font-weight: 600;
+}
+.signin-submit:hover, .signin-submit:focus { background: var(--sd-red-dark); border-color: var(--sd-red-dark); color: #fff; }
+.signin-submit:disabled { opacity: .7; }
