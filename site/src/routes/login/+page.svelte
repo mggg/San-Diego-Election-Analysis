@@ -24,7 +24,11 @@
 		<p class="signin-lede">This report is private. Enter the password to continue.</p>
 		<label for="password">Password</label>
 		<input id="password" name="password" type="password" autocomplete="current-password" required />
-		<p class="signin-error" role="alert">{form?.wrong ? 'That password is not correct.' : ''}</p>
+		<p class="signin-error" role="alert">{form?.tooMany
+			? 'Too many attempts. Wait a minute and try again.'
+			: form?.wrong
+				? 'That password is not correct.'
+				: ''}</p>
 		<button class="btn signin-submit">Sign in</button>
 	</form>
 </main>

@@ -1,7 +1,6 @@
 # SITE_PASSWORD comes from site/.env (one line: SITE_PASSWORD=...), shared with
-# `npm run dev` and docker compose.
--include .env
-export
+# `npm run dev` and docker compose. It is never passed on a command line, which
+# make would echo.
 
 .PHONY: dev build check preview deploy up down
 
@@ -19,7 +18,7 @@ check: node_modules
 	npm run check
 
 preview: build         ## The built Worker under workerd, http://localhost:8787
-	npx wrangler dev --port 8787 --var "SITE_PASSWORD:$(SITE_PASSWORD)"
+	npx wrangler dev --port 8787 --env-file .env
 
 deploy: node_modules   ## Build and deploy to Cloudflare Workers (needs `npx wrangler login`)
 	npm run deploy

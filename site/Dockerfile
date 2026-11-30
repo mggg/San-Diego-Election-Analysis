@@ -14,7 +14,9 @@ COPY docs /app/docs
 COPY site ./
 RUN npm run build
 
-ENV WRANGLER_SEND_METRICS=false
+# The password arrives at run time as an env var (compose passes it from site/.env), never
+# baked into the image. CLOUDFLARE_INCLUDE_PROCESS_ENV hands the container's env to the
+# Worker, which keeps the password out of argv: npx and `--var` would print it in logs.
+ENV WRANGLER_SEND_METRICS=false CLOUDFLARE_INCLUDE_PROCESS_ENV=true
 EXPOSE 8787
-# The password arrives at run time (compose passes it from site/.env), never baked into the image.
-CMD ["sh", "-c", "exec npx wrangler dev --ip 0.0.0.0 --port 8787 --var \"SITE_PASSWORD:${SITE_PASSWORD}\""]
+CMD ["./node_modules/.bin/wrangler", "dev", "--ip", "0.0.0.0", "--port", "8787"]

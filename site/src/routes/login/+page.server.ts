@@ -1,17 +1,30 @@
 import { fail, redirect } from '@sveltejs/kit';
+import { env } from 'cloudflare:workers';
 import { SITE_PASSWORD } from '$app/env/private';
-import { AUTH_COOKIE, tokenFor } from '../../lib/authToken';
+import { AUTH_COOKIE, sameToken, tokenFor } from '../../lib/authToken';
 import type { Actions } from './$types';
 
 export const actions = {
 	default: async ({ request, cookies, url }) => {
+		// Every attempt counts against the sender's IP (LOGIN_LIMIT in wrangler.jsonc), so the
+		// password can't be guessed at speed. Cloudflare sets cf-connecting-ip; clients can't.
+		const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
+		if (!(await env.LOGIN_LIMIT.limit({ key: ip })).success) return fail(429, { tooMany: true });
+
 		const password = (await request.formData()).get('password');
-		if (!SITE_PASSWORD || password !== SITE_PASSWORD) return fail(401, { wrong: true });
+		if (
+			!SITE_PASSWORD ||
+			typeof password !== 'string' ||
+			!sameToken(await tokenFor(password), await tokenFor(SITE_PASSWORD))
+		) {
+			return fail(401, { wrong: true });
+		}
 		cookies.set(AUTH_COOKIE, await tokenFor(SITE_PASSWORD), {
 			path: '/', httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 30
 		});
-		const next = url.searchParams.get('next');
-		// Only same-site paths, so ?next= can't be used to bounce users to another site.
-		redirect(303, next?.startsWith('/') && !next.startsWith('//') ? next : '/');
+		// Resolve ?next= against our own origin and keep only its path, so it can't send
+		// readers to another site, including via browser quirks like "/\evil.com".
+		const next = URL.parse(url.searchParams.get('next') ?? '/', url.origin);
+		redirect(303, next?.origin === url.origin ? next.pathname + next.search : '/');
 	}
 } satisfies Actions;
