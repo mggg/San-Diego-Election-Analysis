@@ -23,8 +23,13 @@ export const actions = {
 			path: '/', httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 30
 		});
 		// Resolve ?next= against our own origin and keep only its path, so it can't send
-		// readers to another site, including via browser quirks like "/\evil.com".
+		// readers to another site via browser quirks like "/\evil.com". Leading slashes are
+		// collapsed because dot segments ("/.//evil.com") resolve to the path "//evil.com",
+		// which a browser reads as another host.
 		const next = URL.parse(url.searchParams.get('next') ?? '/', url.origin);
-		redirect(303, next?.origin === url.origin ? next.pathname + next.search : '/');
+		redirect(
+			303,
+			next?.origin === url.origin ? '/' + next.pathname.replace(/^\/+/, '') + next.search : '/'
+		);
 	}
 } satisfies Actions;
