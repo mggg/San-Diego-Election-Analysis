@@ -6,9 +6,6 @@ import type { RequestHandler } from './$types';
  * assets/. They're compiled into the Worker rather than copied to static/, because
  * Cloudflare serves static/ without running hooks.server.ts, and that would skip the
  * password check. Only docs/{css,js,fonts} are public (see "static" in package.json).
- *
- * ponytail: the whole report is bundled into the Worker (~0.3 MB gzipped today). Move
- * data/ to R2 if it gets near the Worker size limit (3 MB free / 10 MB paid, compressed).
  */
 const files = {
 	...import.meta.glob(['../../../../docs/index.html', '../../../../docs/data/**/*.json'], {
