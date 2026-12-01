@@ -19,7 +19,7 @@
 import {
   PANEL, FOCAL_MARGIN, seatScale, seatTicks, drawSeatAxis, drawReferenceLine, drawPanelTitle,
   makeTooltip, emptyState, clearEmptyState, drawLegend,
-  ensure, ensureSvg, motion,
+  ensure, ensureSvg, motion, meanSeats, drawMeanLines,
 } from './axes.js';
 
 const MAX_AREA = 260;
@@ -150,7 +150,20 @@ export function renderBubble(container, bundle, manifest, view) {
     ))
     .on('mouseleave', () => tooltip.hide());
 
+  // A tick across each model's row at its mean seat count. Darker than the
+  // bubbles it crosses so it stays legible over the largest one.
+  const half = Math.min(rowStep * 0.3, 11);
+  drawMeanLines(panel, models.map((m) => {
+    const mean = meanSeats(records.filter((r) => r.mode === m.id));
+    return {
+      id: m.id, label: m.label, mean,
+      color: d3.color(palette[m.id] || '#898781').darker(1.2).formatHex(),
+      y1: y(m.id) - half, y2: y(m.id) + half,
+    };
+  }).filter((d) => d.mean !== null), x, tooltip, { width: 1.8 });
+
   drawReferenceLine(panel, x, slate.proportionalSeats, innerHeight, tooltip,
     slate.proportionalLabel);
+  drawLegend(container, null, '| Mean seats, by voter model');
 
 }

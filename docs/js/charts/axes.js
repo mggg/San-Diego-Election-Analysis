@@ -306,6 +306,79 @@ export function makeTooltip() {
 }
 
 /**
+ * Mean seats over plans: each seat count weighted by how many plans produced it.
+ * The same weighting the ballot-length index uses (see capIndexSeries in
+ * report.js), so a mean read off a chart matches one read off the index.
+ */
+export function meanSeats(records) {
+  const plans = d3.sum(records, (r) => r.plans);
+  return plans ? d3.sum(records, (r) => r.seats * r.plans) / plans : null;
+}
+
+/**
+ * One mean marker per voter model, as a vertical segment at its mean seat count.
+ *
+ * `items` are { id, label, color, mean, y1, y2 }: the caller decides how tall
+ * the segment is (a short tick inside a bubble row, or the full plot height over
+ * a histogram). Keyed by model, so a model switched off retracts its marker and
+ * the rest slide with the seat axis like everything else.
+ */
+export function drawMeanLines(g, items, x, tooltip, { width = 2.2, dash = null, opacity = 1, flag = false } = {}) {
+  const pos = (sel) => sel
+    .attr('x1', (d) => x(d.mean)).attr('x2', (d) => x(d.mean))
+    .attr('y1', (d) => d.y1).attr('y2', (d) => d.y2);
+  ensure(g, 'g', 'mean-lines').selectAll('line.model-mean')
+    .data(items, (d) => d.id)
+    .join(
+      (enter) => enter.append('line')
+        .attr('class', 'model-mean')
+        .attr('stroke', (d) => d.color)
+        .attr('stroke-width', width)
+        .attr('stroke-dasharray', dash)
+        .attr('stroke-linecap', 'round')
+        .attr('stroke-opacity', 0)
+        .call(pos)
+        .call((sel) => motion(sel).attr('stroke-opacity', opacity)),
+      (update) => update.call((sel) => pos(motion(sel))),
+      (exit) => exit.call((sel) => motion(sel).attr('stroke-opacity', 0).remove()),
+    )
+    .on('mousemove', (event, d) => tooltip.show(
+      event,
+      `<strong>Mean seats · ${d.label}</strong><br>${d3.format('.2f')(d.mean)} seats ` +
+      '(average across plans)',
+    ))
+    .on('mouseleave', () => tooltip.hide());
+
+  // A small downward flag at the head of each line: the line itself is kept
+  // faint so it does not fight the bars, and the flag is what the eye finds.
+  if (flag) {
+    const tri = d3.symbol(d3.symbolTriangle, 38)();
+    const place = (sel) => sel.attr(
+      'transform', (d) => `translate(${x(d.mean)},${d.y1 + 3}) rotate(180)`,
+    );
+    ensure(g, 'g', 'mean-flags').selectAll('path.model-mean-flag')
+      .data(items, (d) => d.id)
+      .join(
+        (enter) => enter.append('path')
+          .attr('class', 'model-mean-flag')
+          .attr('d', tri)
+          .attr('fill', (d) => d.color)
+          .attr('stroke', '#fff')
+          .attr('stroke-width', 0.8)
+          .call(place),
+        (update) => update.call((sel) => place(motion(sel))),
+        (exit) => exit.remove(),
+      )
+      .on('mousemove', (event, d) => tooltip.show(
+        event,
+        `<strong>Mean seats · ${d.label}</strong><br>${d3.format('.2f')(d.mean)} seats ` +
+        '(average across plans)',
+      ))
+      .on('mouseleave', () => tooltip.hide());
+  }
+}
+
+/**
  * The reference line's key, plus any note the chart wants beside it.
  *
  * Deliberately not a legend of voter models: the control bar above the figures

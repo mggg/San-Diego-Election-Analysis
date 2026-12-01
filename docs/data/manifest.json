@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-19T21:07:10+00:00",
+ "generated": "2026-12-01T15:57:35+00:00",
  "palette": {
   "slate_pl": "#FFCC00",
   "slate_bt": "#AA0000",
@@ -53,28 +53,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 2.391647045961779,
-     "proportionalLabel": "HIS share of VAP: 26.6% (2.4 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (2.4 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 1.8389297894296175,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (1.8 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (1.8 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 4.129568646691323,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (4.1 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (4.1 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 0.6398545179172811,
-     "proportionalLabel": "BLK share of VAP: 7.1% (0.6 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (0.6 seats)"
     }
    ],
    "data": {
@@ -362,14 +362,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 5.057824861544041,
-     "proportionalLabel": "POC share of VAP: 56.2% (5.1 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (5.1 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 3.9421751384559593,
-     "proportionalLabel": "WHI share of VAP: 43.8% (3.9 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (3.9 seats)"
     }
    ],
    "data": {
@@ -416,14 +416,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 5.057824861544041,
-     "proportionalLabel": "POC share of VAP: 56.2% (5.1 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (5.1 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 3.9421751384559593,
-     "proportionalLabel": "WHI share of VAP: 43.8% (3.9 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (3.9 seats)"
     }
    ],
    "data": {
@@ -435,7 +435,7 @@
   },
   {
    "slug": "basic-3-x-3-truncation",
-   "name": "3 X 3 STV, Truncation",
+   "name": "3 X 3 STV, Ballot Length Limit",
    "focalGroup": "AAPI",
    "focalGroupLabel": "AAPI",
    "totalSeats": 9,
@@ -469,28 +469,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 2.391647045961779,
-     "proportionalLabel": "HIS share of VAP: 26.6% (2.4 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (2.4 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 1.8389297894296175,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (1.8 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (1.8 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 4.129568646691323,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (4.1 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (4.1 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 0.6398545179172811,
-     "proportionalLabel": "BLK share of VAP: 7.1% (0.6 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (0.6 seats)"
     }
    ],
    "data": {
@@ -778,14 +778,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 5.057824861544041,
-     "proportionalLabel": "POC share of VAP: 56.2% (5.1 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (5.1 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 3.9421751384559593,
-     "proportionalLabel": "WHI share of VAP: 43.8% (3.9 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (3.9 seats)"
     }
    ],
    "data": {
@@ -831,28 +831,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 2.391647045961779,
-     "proportionalLabel": "HIS share of VAP: 26.6% (2.4 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (2.4 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 1.8389297894296175,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (1.8 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (1.8 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 4.129568646691323,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (4.1 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (4.1 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 0.6398545179172811,
-     "proportionalLabel": "BLK share of VAP: 7.1% (0.6 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (0.6 seats)"
     }
    ],
    "data": {
@@ -1139,14 +1139,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 8.4297081025734,
-     "proportionalLabel": "POC share of VAP: 56.2% (8.4 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (8.4 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     }
    ],
    "data": {
@@ -1193,14 +1193,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 8.4297081025734,
-     "proportionalLabel": "POC share of VAP: 56.2% (8.4 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (8.4 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     }
    ],
    "data": {
@@ -1246,28 +1246,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.188862727949039,
-     "proportionalLabel": "HIS share of VAP: 26.6% (3.2 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (3.2 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 2.4519063859061565,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (2.5 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (2.5 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 5.506091528921764,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (5.5 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (5.5 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 0.8531393572230415,
-     "proportionalLabel": "BLK share of VAP: 7.1% (0.9 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (0.9 seats)"
     }
    ],
    "data": {
@@ -1314,14 +1314,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 6.743766482058721,
-     "proportionalLabel": "POC share of VAP: 56.2% (6.7 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (6.7 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 5.256233517941279,
-     "proportionalLabel": "WHI share of VAP: 43.8% (5.3 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (5.3 seats)"
     }
    ],
    "data": {
@@ -1367,28 +1367,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 6.882614411152204,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (6.9 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (6.9 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 1.0664241965288017,
-     "proportionalLabel": "BLK share of VAP: 7.1% (1.1 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (1.1 seats)"
     }
    ],
    "data": {
@@ -1434,28 +1434,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 6.882614411152204,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (6.9 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (6.9 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 1.0664241965288017,
-     "proportionalLabel": "BLK share of VAP: 7.1% (1.1 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (1.1 seats)"
     }
    ],
    "data": {
@@ -1501,28 +1501,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 2.391647045961779,
-     "proportionalLabel": "HIS share of VAP: 26.6% (2.4 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (2.4 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 1.8389297894296175,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (1.8 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (1.8 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 4.129568646691323,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (4.1 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (4.1 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 0.6398545179172811,
-     "proportionalLabel": "BLK share of VAP: 7.1% (0.6 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (0.6 seats)"
     }
    ],
    "data": {
@@ -1569,14 +1569,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 5.057824861544041,
-     "proportionalLabel": "POC share of VAP: 56.2% (5.1 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (5.1 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 3.9421751384559593,
-     "proportionalLabel": "WHI share of VAP: 43.8% (3.9 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (3.9 seats)"
     }
    ],
    "data": {
@@ -1618,28 +1618,28 @@
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 3.9421751384559593,
-     "proportionalLabel": "WHI share of VAP: 43.8% (3.9 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (3.9 seats)"
     },
     {
      "id": "BAIO",
      "label": "BAIO",
      "vapShare": 0.0919164473502938,
      "proportionalSeats": 0.8272480261526443,
-     "proportionalLabel": "BAIO share of VAP: 9.2% (0.8 seats)"
+     "proportionalLabel": "VAP Share: 9.2% (0.8 seats)"
     },
     {
      "id": "HIS",
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 2.391647045961779,
-     "proportionalLabel": "HIS share of VAP: 26.6% (2.4 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (2.4 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 1.8389297894296175,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (1.8 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (1.8 seats)"
     }
    ],
    "data": {
@@ -1692,28 +1692,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 6.882614411152204,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (6.9 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (6.9 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 1.0664241965288017,
-     "proportionalLabel": "BLK share of VAP: 7.1% (1.1 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (1.1 seats)"
     }
    ],
    "data": {
@@ -3739,14 +3739,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 8.4297081025734,
-     "proportionalLabel": "POC share of VAP: 56.2% (8.4 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (8.4 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     }
    ],
    "data": {
@@ -3825,28 +3825,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 6.882614411152204,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (6.9 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (6.9 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 1.0664241965288017,
-     "proportionalLabel": "BLK share of VAP: 7.1% (1.1 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (1.1 seats)"
     }
    ],
    "data": {
@@ -3858,7 +3858,7 @@
    "composition": [
     {
      "id": "city-charter-amendment-proposal-2-blocs::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "two",
      "variant": null,
      "run": "city-charter-amendment-proposal-2-blocs",
@@ -4154,7 +4154,7 @@
     },
     {
      "id": "city-charter-amendment-proposal::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "four",
      "variant": null,
      "run": "city-charter-amendment-proposal",
@@ -4645,14 +4645,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 8.4297081025734,
-     "proportionalLabel": "POC share of VAP: 56.2% (8.4 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (8.4 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     }
    ],
    "data": {
@@ -4733,14 +4733,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 8.4297081025734,
-     "proportionalLabel": "POC share of VAP: 56.2% (8.4 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (8.4 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     }
    ],
    "data": {
@@ -4821,14 +4821,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 8.4297081025734,
-     "proportionalLabel": "POC share of VAP: 56.2% (8.4 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (8.4 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     }
    ],
    "data": {
@@ -4909,14 +4909,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 8.4297081025734,
-     "proportionalLabel": "POC share of VAP: 56.2% (8.4 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (8.4 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     }
    ],
    "data": {
@@ -4997,14 +4997,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 8.4297081025734,
-     "proportionalLabel": "POC share of VAP: 56.2% (8.4 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (8.4 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     }
    ],
    "data": {
@@ -5085,14 +5085,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 8.4297081025734,
-     "proportionalLabel": "POC share of VAP: 56.2% (8.4 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (8.4 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     }
    ],
    "data": {
@@ -5173,14 +5173,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 8.4297081025734,
-     "proportionalLabel": "POC share of VAP: 56.2% (8.4 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (8.4 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     }
    ],
    "data": {
@@ -5261,14 +5261,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 8.4297081025734,
-     "proportionalLabel": "POC share of VAP: 56.2% (8.4 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (8.4 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     }
    ],
    "data": {
@@ -5349,14 +5349,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 8.4297081025734,
-     "proportionalLabel": "POC share of VAP: 56.2% (8.4 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (8.4 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     }
    ],
    "data": {
@@ -5437,14 +5437,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 8.4297081025734,
-     "proportionalLabel": "POC share of VAP: 56.2% (8.4 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (8.4 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     }
    ],
    "data": {
@@ -5523,28 +5523,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 6.882614411152204,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (6.9 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (6.9 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 1.0664241965288017,
-     "proportionalLabel": "BLK share of VAP: 7.1% (1.1 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (1.1 seats)"
     }
    ],
    "data": {
@@ -5623,28 +5623,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 6.882614411152204,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (6.9 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (6.9 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 1.0664241965288017,
-     "proportionalLabel": "BLK share of VAP: 7.1% (1.1 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (1.1 seats)"
     }
    ],
    "data": {
@@ -5723,28 +5723,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 6.882614411152204,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (6.9 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (6.9 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 1.0664241965288017,
-     "proportionalLabel": "BLK share of VAP: 7.1% (1.1 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (1.1 seats)"
     }
    ],
    "data": {
@@ -5823,28 +5823,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 6.882614411152204,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (6.9 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (6.9 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 1.0664241965288017,
-     "proportionalLabel": "BLK share of VAP: 7.1% (1.1 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (1.1 seats)"
     }
    ],
    "data": {
@@ -5923,28 +5923,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 6.882614411152204,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (6.9 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (6.9 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 1.0664241965288017,
-     "proportionalLabel": "BLK share of VAP: 7.1% (1.1 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (1.1 seats)"
     }
    ],
    "data": {
@@ -6023,28 +6023,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 6.882614411152204,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (6.9 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (6.9 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 1.0664241965288017,
-     "proportionalLabel": "BLK share of VAP: 7.1% (1.1 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (1.1 seats)"
     }
    ],
    "data": {
@@ -6123,28 +6123,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 6.882614411152204,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (6.9 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (6.9 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 1.0664241965288017,
-     "proportionalLabel": "BLK share of VAP: 7.1% (1.1 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (1.1 seats)"
     }
    ],
    "data": {
@@ -6223,28 +6223,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 6.882614411152204,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (6.9 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (6.9 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 1.0664241965288017,
-     "proportionalLabel": "BLK share of VAP: 7.1% (1.1 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (1.1 seats)"
     }
    ],
    "data": {
@@ -6256,7 +6256,7 @@
   },
   {
    "slug": "city-charter-amendment-proposal-truncation",
-   "name": "City Charter Amendment Proposal, Truncation",
+   "name": "City Charter Amendment Proposal, Ballot Length Limit",
    "focalGroup": "BLK",
    "focalGroupLabel": "BLK",
    "totalSeats": 15,
@@ -6323,28 +6323,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 6.882614411152204,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (6.9 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (6.9 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 1.0664241965288017,
-     "proportionalLabel": "BLK share of VAP: 7.1% (1.1 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (1.1 seats)"
     }
    ],
    "data": {
@@ -6356,7 +6356,7 @@
    "composition": [
     {
      "id": "city-charter-amendment-proposal-2-blocs-full-ballots::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "two",
      "variant": "full",
      "run": "city-charter-amendment-proposal-2-blocs-full-ballots",
@@ -6652,7 +6652,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-full-ballots::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "four",
      "variant": "full",
      "run": "city-charter-amendment-proposal-full-ballots",
@@ -7066,7 +7066,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-2-blocs-ballot-cap-10::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "two",
      "variant": "10",
      "run": "city-charter-amendment-proposal-2-blocs-ballot-cap-10",
@@ -7362,7 +7362,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-ballot-cap-10::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "four",
      "variant": "10",
      "run": "city-charter-amendment-proposal-ballot-cap-10",
@@ -7776,7 +7776,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-2-blocs-ballot-cap-9::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "two",
      "variant": "9",
      "run": "city-charter-amendment-proposal-2-blocs-ballot-cap-9",
@@ -8072,7 +8072,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-ballot-cap-9::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "four",
      "variant": "9",
      "run": "city-charter-amendment-proposal-ballot-cap-9",
@@ -8486,7 +8486,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-2-blocs-ballot-cap-8::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "two",
      "variant": "8",
      "run": "city-charter-amendment-proposal-2-blocs-ballot-cap-8",
@@ -8782,7 +8782,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-ballot-cap-8::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "four",
      "variant": "8",
      "run": "city-charter-amendment-proposal-ballot-cap-8",
@@ -9196,7 +9196,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-2-blocs-ballot-cap-7::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "two",
      "variant": "7",
      "run": "city-charter-amendment-proposal-2-blocs-ballot-cap-7",
@@ -9492,7 +9492,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-ballot-cap-7::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "four",
      "variant": "7",
      "run": "city-charter-amendment-proposal-ballot-cap-7",
@@ -9906,7 +9906,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-2-blocs-ballot-cap-6::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "two",
      "variant": "6",
      "run": "city-charter-amendment-proposal-2-blocs-ballot-cap-6",
@@ -10202,7 +10202,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-ballot-cap-6::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "four",
      "variant": "6",
      "run": "city-charter-amendment-proposal-ballot-cap-6",
@@ -10616,7 +10616,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-2-blocs-ballot-cap-5::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "two",
      "variant": "5",
      "run": "city-charter-amendment-proposal-2-blocs-ballot-cap-5",
@@ -10912,7 +10912,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-ballot-cap-5::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "four",
      "variant": "5",
      "run": "city-charter-amendment-proposal-ballot-cap-5",
@@ -11326,7 +11326,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-2-blocs-ballot-cap-4::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "two",
      "variant": "4",
      "run": "city-charter-amendment-proposal-2-blocs-ballot-cap-4",
@@ -11622,7 +11622,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-ballot-cap-4::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "four",
      "variant": "4",
      "run": "city-charter-amendment-proposal-ballot-cap-4",
@@ -12038,7 +12038,7 @@
    "variants": [
     {
      "id": "full",
-     "label": "Full"
+     "label": "No Limit"
     },
     {
      "id": "10",
@@ -12069,7 +12069,7 @@
      "label": "4"
     }
    ],
-   "variantLabel": "Ballot length"
+   "variantLabel": "Ballot length limit"
   },
   {
    "slug": "city-charter-amendment-proposal-waio-low-polarization",
@@ -12140,28 +12140,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 6.882614411152204,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (6.9 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (6.9 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 1.0664241965288017,
-     "proportionalLabel": "BLK share of VAP: 7.1% (1.1 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (1.1 seats)"
     }
    ],
    "data": {
@@ -12173,7 +12173,7 @@
    "composition": [
     {
      "id": "city-charter-amendment-proposal-waio-low-polarization-2-blocs::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "two",
      "variant": null,
      "run": "city-charter-amendment-proposal-waio-low-polarization-2-blocs",
@@ -12469,7 +12469,7 @@
     },
     {
      "id": "city-charter-amendment-proposal-waio-low-polarization::Combined::0x15",
-     "label": "Combined (15 seats)",
+     "label": "9 IRV + 6 STV at large",
      "blocModel": "four",
      "variant": null,
      "run": "city-charter-amendment-proposal-waio-low-polarization",
@@ -12948,14 +12948,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 8.4297081025734,
-     "proportionalLabel": "POC share of VAP: 56.2% (8.4 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (8.4 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     }
    ],
    "data": {
@@ -12997,28 +12997,28 @@
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 3.9421751384559593,
-     "proportionalLabel": "WHI share of VAP: 43.8% (3.9 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (3.9 seats)"
     },
     {
      "id": "BAIO",
      "label": "BAIO",
      "vapShare": 0.0919164473502938,
      "proportionalSeats": 0.8272480261526443,
-     "proportionalLabel": "BAIO share of VAP: 9.2% (0.8 seats)"
+     "proportionalLabel": "VAP Share: 9.2% (0.8 seats)"
     },
     {
      "id": "HIS",
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 2.391647045961779,
-     "proportionalLabel": "HIS share of VAP: 26.6% (2.4 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (2.4 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 1.8389297894296175,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (1.8 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (1.8 seats)"
     }
    ],
    "data": {
@@ -13060,14 +13060,14 @@
      "label": "WHI",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 4.129568646691323,
-     "proportionalLabel": "WHI share of VAP: 45.9% (4.1 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (4.1 seats)"
     },
     {
      "id": "POC",
      "label": "POC",
      "vapShare": 0.5411590392565198,
      "proportionalSeats": 4.870431353308678,
-     "proportionalLabel": "POC share of VAP: 54.1% (4.9 seats)"
+     "proportionalLabel": "VAP Share: 54.1% (4.9 seats)"
     }
    ],
    "data": {
@@ -13112,28 +13112,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 6.882614411152204,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (6.9 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (6.9 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 1.0664241965288017,
-     "proportionalLabel": "BLK share of VAP: 7.1% (1.1 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (1.1 seats)"
     }
    ],
    "data": {
@@ -13180,14 +13180,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 8.4297081025734,
-     "proportionalLabel": "POC share of VAP: 56.2% (8.4 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (8.4 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     }
    ],
    "data": {
@@ -13257,28 +13257,28 @@
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 6.570291897426599,
-     "proportionalLabel": "WHI share of VAP: 43.8% (6.6 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (6.6 seats)"
     },
     {
      "id": "BAIO",
      "label": "BAIO",
      "vapShare": 0.0919164473502938,
      "proportionalSeats": 1.378746710254407,
-     "proportionalLabel": "BAIO share of VAP: 9.2% (1.4 seats)"
+     "proportionalLabel": "VAP Share: 9.2% (1.4 seats)"
     },
     {
      "id": "HIS",
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 3.9860784099362987,
-     "proportionalLabel": "HIS share of VAP: 26.6% (4.0 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (4.0 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 3.064882982382696,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (3.1 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (3.1 seats)"
     }
    ],
    "data": {
@@ -13320,28 +13320,28 @@
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 3.9421751384559593,
-     "proportionalLabel": "WHI share of VAP: 43.8% (3.9 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (3.9 seats)"
     },
     {
      "id": "BAIO",
      "label": "BAIO",
      "vapShare": 0.0919164473502938,
      "proportionalSeats": 0.8272480261526443,
-     "proportionalLabel": "BAIO share of VAP: 9.2% (0.8 seats)"
+     "proportionalLabel": "VAP Share: 9.2% (0.8 seats)"
     },
     {
      "id": "HIS",
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 2.391647045961779,
-     "proportionalLabel": "HIS share of VAP: 26.6% (2.4 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (2.4 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 1.8389297894296175,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (1.8 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (1.8 seats)"
     }
    ],
    "data": {
@@ -13383,28 +13383,28 @@
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 3.9421751384559593,
-     "proportionalLabel": "WHI share of VAP: 43.8% (3.9 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (3.9 seats)"
     },
     {
      "id": "BAIO",
      "label": "BAIO",
      "vapShare": 0.0919164473502938,
      "proportionalSeats": 0.8272480261526443,
-     "proportionalLabel": "BAIO share of VAP: 9.2% (0.8 seats)"
+     "proportionalLabel": "VAP Share: 9.2% (0.8 seats)"
     },
     {
      "id": "HIS",
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 2.391647045961779,
-     "proportionalLabel": "HIS share of VAP: 26.6% (2.4 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (2.4 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 1.8389297894296175,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (1.8 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (1.8 seats)"
     }
    ],
    "data": {
@@ -13446,14 +13446,14 @@
      "label": "WHI",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 4.129568646691323,
-     "proportionalLabel": "WHI share of VAP: 45.9% (4.1 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (4.1 seats)"
     },
     {
      "id": "POC",
      "label": "POC",
      "vapShare": 0.5411590392565198,
      "proportionalSeats": 4.870431353308678,
-     "proportionalLabel": "POC share of VAP: 54.1% (4.9 seats)"
+     "proportionalLabel": "VAP Share: 54.1% (4.9 seats)"
     }
    ],
    "data": {
@@ -13494,14 +13494,14 @@
      "label": "WHI",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 4.129568646691323,
-     "proportionalLabel": "WHI share of VAP: 45.9% (4.1 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (4.1 seats)"
     },
     {
      "id": "POC",
      "label": "POC",
      "vapShare": 0.5411590392565198,
      "proportionalSeats": 4.870431353308678,
-     "proportionalLabel": "POC share of VAP: 54.1% (4.9 seats)"
+     "proportionalLabel": "VAP Share: 54.1% (4.9 seats)"
     }
    ],
    "data": {
@@ -13546,28 +13546,28 @@
      "label": "HIS",
      "vapShare": 0.2657385606624199,
      "proportionalSeats": 2.391647045961779,
-     "proportionalLabel": "HIS share of VAP: 26.6% (2.4 seats)"
+     "proportionalLabel": "VAP Share: 26.6% (2.4 seats)"
     },
     {
      "id": "AAPI",
      "label": "AAPI",
      "vapShare": 0.20432553215884638,
      "proportionalSeats": 1.8389297894296175,
-     "proportionalLabel": "AAPI share of VAP: 20.4% (1.8 seats)"
+     "proportionalLabel": "VAP Share: 20.4% (1.8 seats)"
     },
     {
      "id": "WAIO",
      "label": "WAIO",
      "vapShare": 0.4588409607434803,
      "proportionalSeats": 4.129568646691323,
-     "proportionalLabel": "WAIO share of VAP: 45.9% (4.1 seats)"
+     "proportionalLabel": "VAP Share: 45.9% (4.1 seats)"
     },
     {
      "id": "BLK",
      "label": "BLK",
      "vapShare": 0.07109494643525345,
      "proportionalSeats": 0.6398545179172811,
-     "proportionalLabel": "BLK share of VAP: 7.1% (0.6 seats)"
+     "proportionalLabel": "VAP Share: 7.1% (0.6 seats)"
     }
    ],
    "data": {
@@ -13614,14 +13614,14 @@
      "label": "POC",
      "vapShare": 0.5619805401715601,
      "proportionalSeats": 5.057824861544041,
-     "proportionalLabel": "POC share of VAP: 56.2% (5.1 seats)"
+     "proportionalLabel": "VAP Share: 56.2% (5.1 seats)"
     },
     {
      "id": "WHI",
      "label": "WHI",
      "vapShare": 0.4380194598284399,
      "proportionalSeats": 3.9421751384559593,
-     "proportionalLabel": "WHI share of VAP: 43.8% (3.9 seats)"
+     "proportionalLabel": "VAP Share: 43.8% (3.9 seats)"
     }
    ],
    "data": {

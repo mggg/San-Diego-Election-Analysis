@@ -18,7 +18,7 @@
 import {
   PANEL, seatScale, seatTicks, drawSeatAxis, drawCountAxis, drawGridlines, drawReferenceLine,
   drawLegend, drawPanelTitle, makeTooltip, emptyState, clearEmptyState,
-  ensure, ensureSvg, motion, barGeometry,
+  ensure, ensureSvg, motion, barGeometry, meanSeats, drawMeanLines,
 } from './axes.js';
 
 export function renderSlate(container, bundle, manifest, view) {
@@ -119,13 +119,21 @@ export function renderSlate(container, bundle, manifest, view) {
         ))
         .on('mouseleave', () => tooltip.hide());
 
+      drawMeanLines(g, models.map((m) => ({
+        id: m.id, label: m.label,
+        mean: meanSeats(records.filter((r) => r.mode === m.id)),
+        color: d3.color(palette[m.id] || '#898781').darker(1.2).formatHex(),
+        y1: 0, y2: innerHeight,
+      })).filter((d) => d.mean !== null), x, tooltip, { width: 1, opacity: 0.5, flag: true });
+
       // Reference line is a share of this system's own seat count, not the
       // run's combined total -- see the note in report.js where `systems` is
       // built with each system's contest winners attached.
       const share = slate.vapShare * (system.winners ?? runMeta.totalSeats);
       drawReferenceLine(g, x, share, innerHeight, tooltip,
-        `${slate.label} share of VAP: ${d3.format('.1%')(slate.vapShare)} (${d3.format('.1f')(share)} seats)`);
+        `VAP Share: ${d3.format('.1%')(slate.vapShare)} (${d3.format('.1f')(share)} seats)`);
     });
 
-  drawLegend(container, 'Each panel: that slate’s share of citywide VAP');
+  drawLegend(container, 'Each panel: VAP Share (that slate’s share of citywide VAP)',
+    '▼ Mean seats, by voter model');
 }
