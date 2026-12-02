@@ -4,7 +4,8 @@ services:
       context: ..
       dockerfile: site/Dockerfile
     ports:
-      - "8787:8787"
+      # Loopback only: the preview has the real password and no TLS.
+      - "127.0.0.1:8787:8787"
     environment:
       # Read from site/.env (gitignored), the same file `npm run dev` uses.
       SITE_PASSWORD: ${SITE_PASSWORD:?Set SITE_PASSWORD in site/.env}

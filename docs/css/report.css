@@ -625,8 +625,8 @@ footer {
 .generated { font-size: .8rem; color: var(--sd-gray); }
 
 /* --------------------------------------------------------------- sign-in --
-   The login page the site's server hook (site/src/hooks.server.ts) sends
-   readers to before they have the password. */
+   The login page (site/src/routes/login/+page.svelte), which readers see
+   before they have the password. */
 .signin-cover {
   position: fixed;
   inset: 0;
@@ -668,4 +668,3 @@ footer {
   font-weight: 600;
 }
 .signin-submit:hover, .signin-submit:focus { background: var(--sd-red-dark); border-color: var(--sd-red-dark); color: #fff; }
-.signin-submit:disabled { opacity: .7; }

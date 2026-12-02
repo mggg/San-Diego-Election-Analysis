@@ -7,6 +7,7 @@
 <!-- Styled by the report's own sheet (the .signin-* rules), served from static/. -->
 <svelte:head>
 	<title>Sign in · San Diego City Council Election Analysis</title>
+	<!-- Same Bootstrap pin as CDN_STYLESHEETS in pipeline/report_generator.py; bump both. -->
 	<link
 		rel="stylesheet"
 		href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"

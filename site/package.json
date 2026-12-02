@@ -9,11 +9,10 @@
 		"dev": "vite dev",
 		"prebuild": "npm run static",
 		"build": "vite build",
-		"preview": "vite preview",
 		"deploy": "npm run build && wrangler deploy",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+		"test": "node --test 'src/**/*.test.ts'"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-cloudflare": "^9.0.1",

@@ -2,7 +2,7 @@
 # `npm run dev` and docker compose. It is never passed on a command line, which
 # make would echo.
 
-.PHONY: dev build check preview deploy up down
+.PHONY: dev build check test preview deploy up down
 
 node_modules: package-lock.json
 	npm ci
@@ -16,6 +16,9 @@ build: node_modules
 
 check: node_modules
 	npm run check
+
+test:                  ## Unit tests for the sign-in logic
+	npm test
 
 preview: build         ## The built Worker under workerd, http://localhost:8787
 	npx wrangler dev --port 8787 --env-file .env

@@ -2,11 +2,17 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "san-diego-election-report",
 	"compatibility_date": "2026-11-30",
+	// The custom domain (san-diego.districtr-ddri.org) is set in the dashboard, not as a
+	// route here: a route makes local `wrangler dev` see that origin, and the hook's
+	// HTTPS redirect then loops.
 	// Sign-in attempts allowed per IP per minute (see src/routes/login/+page.server.ts).
 	// namespace_id is any positive integer that's unique within the Cloudflare account.
 	"ratelimits": [
 		{ "name": "LOGIN_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
-	]
-	// SITE_PASSWORD is a secret: `npx wrangler secret put SITE_PASSWORD`, or the
-	// dashboard's Settings > Variables and Secrets. Never put it in this file.
+	],
+	// Deploys fail while SITE_PASSWORD is unset, rather than ship a site that answers every
+	// request with a 500. Set it with `npx wrangler secret put SITE_PASSWORD`, or in the
+	// dashboard's Settings > Variables and Secrets as type Secret (deploys delete Text
+	// variables that aren't in this file). Never put the value in this file.
+	"secrets": { "required": ["SITE_PASSWORD"] }
 }
