@@ -14,7 +14,7 @@ import { renderBubble } from './charts/bubble.js';
 import { renderSlate } from './charts/slate.js';
 import { renderCrossRun, renderCapIndex } from './charts/crossrun.js';
 import { renderAvailability } from './charts/availability.js';
-import { emptyState, reducedMotion } from './charts/axes.js';
+import { emptyState, reducedMotion, meanSeats } from './charts/axes.js';
 
 // Per-run charts only; the cross-run figure has its own mount, since its
 // selection is a set of systems drawn from every run rather than one run's.
@@ -291,7 +291,8 @@ function renderRunParams(section, entry, runMeta, manifest, source, selected, ta
         (dc) => dc.numDistricts === numDistricts && dc.winners === perDistrict,
       ) || {}).electionsByMode;
     renderScenarioStats(mount, entry, runMeta, cfg, source,
-      { plans, replicates, elections, modeLabels: manifest.modeLabels });
+      { plans, replicates, elections, modeLabels: manifest.modeLabels,
+        means: tabs && tabs.means });
     return;
   }
 
@@ -334,12 +335,14 @@ function renderRunParams(section, entry, runMeta, manifest, source, selected, ta
   );
 
   /*
-   * The configured ends of the candidate-pool draw. Its floor is not configured
-   * -- it falls out of the rules the run has to satisfy -- so that one is
-   * reported under Scenario Stats with the rest of what the run turned out to
-   * be made of.
+   * The candidate-pool draw, per district: how many candidates a ballot carries.
+   * The fewest is not configured -- it falls out of the rules the run has to
+   * satisfy (settings_generator.minimum_candidates), so a run that includes
+   * Top Two floors even its single-winner contests at three. It counts
+   * candidates on the ballot, not how many a voter may rank.
    */
   keyValueTable(mount, 'Candidate availability', ['Per district', 'Candidates'], [
+    ['Fewest', cfg.candidatePoolMin],
     ['Average', cfg.candidatePoolMean],
     ['Maximum', cfg.candidatePoolMax],
   ].filter(([, v]) => v != null));
@@ -419,49 +422,35 @@ function renderScenarioStats(mount, entry, runMeta, cfg, source, sampling) {
       });
   };
 
-  /*
-   * The fewest candidates a district ballot can carry.
-   *
-   * This is a count of candidates, not of how many a voter ranks -- the label
-   * "minimum on ballot" read as a ranking depth, which it never was. It is the
-   * floor of the candidate-pool draw: the smallest field every rule in the run
-   * can be run on (settings_generator.minimum_candidates), so it follows from
-   * the rules rather than from the config. A run whose rules include Top Two
-   * inherits that rule's need for two advancers even in the contests decided by
-   * IRV, which is why a single-winner contest can floor at three. The mean and
-   * maximum that complete the distribution are configured, and are reported
-   * among the parameters.
-   */
-  block('Candidates per district', [
-    ['Fewest on a ballot', cfg.candidatePoolMin],
-  ]);
+  if (sampling && sampling.means) block(sampling.means.title, sampling.means.rows);
 
   /*
-   * How much was simulated: districting plans drawn from the chain, and how
-   * many times each was voted on. Both are sizes of the experiment rather than
-   * settings that shape an outcome, which is why they sit here with the pool
-   * rather than among the parameters.
-   */
-  block('Sampling', [
-    ['Plans sampled', count(sampling && sampling.plans)],
-    ['Replicates', count(sampling && sampling.replicates)],
-  ]);
-
-  /*
-   * Citywide elections simulated, per voter model -- one per (plan, replicate),
-   * the number of times this contest filled the whole body.
+   * How much was simulated: districting plans drawn from the chain, how many
+   * times each was voted on, and the elections that came to.
    *
-   * Per model rather than one figure because the models need not cover the same
-   * ground: the Cambridge generator skips a district whose candidate pool drew
-   * from only one slate, so it can reach fewer plans than the ranked models.
+   * The total is one row when every voter model reached the same number --
+   * plans x replicates, which is nearly always -- and one row per model only
+   * when they differ: the Cambridge generator skips a district whose candidate
+   * pool drew from a single slate, so it can reach fewer plans than the ranked
+   * models.
    */
+  const plans = sampling && sampling.plans;
+  const replicates = sampling && sampling.replicates;
   const elections = (sampling && sampling.elections) || {};
   const labels = (sampling && sampling.modeLabels) || {};
-  const order = Object.keys(labels).filter((id) => id in elections);
-  const rest = Object.keys(elections).filter((id) => !order.includes(id));
-  block('Citywide elections', [...order, ...rest].map(
-    (id) => [labels[id] || id, count(elections[id])],
-  ));
+  const ids = [
+    ...Object.keys(labels).filter((id) => id in elections),
+    ...Object.keys(elections).filter((id) => !(id in labels)),
+  ];
+  const totals = ids.length && new Set(ids.map((id) => elections[id])).size > 1
+    ? ids.map((id) => [`Elections · ${labels[id] || id}`, count(elections[id])])
+    : [['Total elections', count(ids.length ? elections[ids[0]]
+      : (plans != null && replicates != null ? plans * replicates : null))]];
+  block('Simulation size', [
+    ['Plans sampled', count(plans)],
+    ['Replicates', count(replicates)],
+    ...totals,
+  ]);
 }
 
 /**
@@ -1103,6 +1092,7 @@ async function mountRun(section, manifest, cache) {
     allGroups: false,
     // Which face of the parameters card is open. Kept in state so it survives
     // the redraws that every other control triggers.
+    capMode: 'baseline',
     paramsTab: PARAMS_TABS[0].id,
   };
 
@@ -1141,16 +1131,35 @@ async function mountRun(section, manifest, cache) {
 
   /*
    * The ballot-length index's container, made here rather than in the template
-   * because only a section with a variant axis has one. It sits under the focal
-   * figures, in the same tab, so it is read against them.
+   * because only a section with a variant axis has one.
+   *
+   * It gets a tab of its own beside the seat outcomes. Stacked under the focal
+   * figures it pushed these sections to roughly a screen and a half, so the
+   * controls and the chart they drive could not be seen together; as a tab each
+   * view fits a desktop viewport, and the Ballot length toggle above the tabs
+   * moves both.
    */
   const capIndexNode = (() => {
     if (variants.length < 2) return null;
-    const pane = d3.select(section).select(`#${slug}-focal`);
-    if (pane.empty()) return null;
+    const focal = d3.select(section).select(`#${slug}-focal`);
+    if (focal.empty()) return null;
+    const content = d3.select(focal.node().parentNode);
+    const paneId = `${slug}-capindex`;
+    let pane = content.select(`#${paneId}`);
+    if (pane.empty()) {
+      pane = content.append('div').attr('class', 'tab-pane fade').attr('id', paneId)
+        .attr('role', 'tabpanel');
+      const tab = (id, label, active) => `<li class="nav-item" role="presentation">`
+        + `<button class="nav-link${active ? ' active' : ''}" data-bs-toggle="tab" `
+        + `data-bs-target="#${id}" type="button" role="tab">${label}</button></li>`;
+      d3.select(content.node().parentNode).insert('ul', () => content.node())
+        .attr('class', 'nav nav-tabs').attr('role', 'tablist')
+        .html(tab(`${slug}-focal`, 'Seat outcomes', true)
+          + tab(paneId, `${entry.variantLabel || 'Ballot length'} effect`, false));
+    }
     const existing = pane.select('div.cap-index-chart');
     return (existing.empty()
-      ? pane.append('div').attr('class', 'chart cap-index-chart mt-4')
+      ? pane.append('div').attr('class', 'chart cap-index-chart')
       : existing).node();
   })();
 
@@ -1166,7 +1175,7 @@ async function mountRun(section, manifest, cache) {
     const sameContest = (s) => s.label === selected.label
       && (!blocModels.length || (s.source && s.source.blocModel) === state.blocModel);
     const byVariant = new Map(systems.filter(sameContest).map((s) => [s.source.variant, s.source]));
-    const meanSeats = (source, modeId) => {
+    const meanFor = (source, modeId) => {
       const base = bundles.get(source.run);
       const rows = (base && base.slateSeats || []).filter((r) => r.system === source.system
         && r.slate === slateId && r.mode === modeId
@@ -1178,11 +1187,11 @@ async function mountRun(section, manifest, cache) {
     const baseSource = byVariant.get(shownVariants[0] && shownVariants[0].id);
     if (!baseSource) return { variants: [], series: [] };
     const series = models.map((model) => {
-      const full = meanSeats(baseSource, model.id);
+      const full = meanFor(baseSource, model.id);
       if (full === null) return null;
       const points = shownVariants
         .filter((v) => byVariant.has(v.id))
-        .map((v) => ({ variant: v.id, mean: meanSeats(byVariant.get(v.id), model.id) }))
+        .map((v) => ({ variant: v.id, mean: meanFor(byVariant.get(v.id), model.id) }))
         .filter((p) => p.mean !== null)
         .map((p) => ({ ...p, delta: p.mean - full }));
       return { model, points };
@@ -1201,8 +1210,11 @@ async function mountRun(section, manifest, cache) {
         current: state.variant,
         slate: view.slate,
         system: selected,
-        axisLabel: `${entry.variantLabel || 'Variant'}: most candidates a voter may rank`,
+        axisLabel: 'Ballot Length Limit',
         onSelect: switchVariant,
+        mode: state.capMode,
+        proportionalSeats: view.slate.proportionalSeats,
+        onModeChange: (id) => { state.capMode = id; drawCapIndex(selected, view); },
       });
     } catch (error) {
       emptyState(container, `Could not draw this chart: ${error.message}`);
@@ -1230,8 +1242,7 @@ async function mountRun(section, manifest, cache) {
       slate: baseSlate && {
         ...baseSlate,
         proportionalSeats: baseSlate.vapShare * winners,
-        proportionalLabel: `${baseSlate.label} share of VAP: `
-          + `${d3.format('.1%')(baseSlate.vapShare)} (${d3.format('.1f')(baseSlate.vapShare * winners)} seats)`,
+        proportionalLabel: `Proportionality: ${d3.format('.1f')(baseSlate.vapShare * winners)} Seats`,
       },
       metric: state.metric,
     };
@@ -1267,12 +1278,27 @@ async function mountRun(section, manifest, cache) {
     // Redrawn with the figures: on a composed section the parameters describe
     // the selected system, and they change under it. Switching the card's own
     // tab re-renders only the card -- the figures beside it have not changed.
+    /*
+     * Mean seats for the focal slate under each voter model, for the contest on
+     * show: the same plan-weighted mean the markers on the figures are drawn at.
+     * Every model the contest has is listed, not only the ones switched on, so
+     * the card stays put while the filters change; the proportional share
+     * closes the block as the line to read the means against.
+     */
+    const meanRows = modelsFor(selected).map((m) => [
+      m.pooled ? `${m.label} (all models)` : m.label,
+      d3.format('.2f')(meanSeats(shown.filter((r) => r.mode === m.id))),
+    ]).filter(([, v]) => v !== 'NaN');
+    meanRows.push(['Proportional (VAP share)', d3.format('.2f')(view.slate.proportionalSeats)]);
+    const means = { title: `Mean ${view.slate.label} seats (of ${winners})`, rows: meanRows };
+
     renderRunParams(section, entry, activeMeta, manifest, source, selected, {
       current: state.paramsTab,
+      means,
       onSelect: (id) => {
         state.paramsTab = id;
         renderRunParams(section, entry, activeMeta, manifest, source, selected, {
-          current: id, onSelect: (next) => { state.paramsTab = next; draw(); },
+          current: id, means, onSelect: (next) => { state.paramsTab = next; draw(); },
         });
       },
     });
@@ -1350,7 +1376,6 @@ async function mountRun(section, manifest, cache) {
   }
 
   const mount = d3.select(section).select(`[data-controls="${slug}"]`);
-  const metrics = d3.select(section).select(`[data-metric="${slug}"]`);
 
   /*
    * Rebuild the bar for the current selection.
@@ -1365,16 +1390,19 @@ async function mountRun(section, manifest, cache) {
     const models = modelsFor(selected);
     const currentSlates = slatesFor(selected);
 
-    // The models are a property of the system now on show, so each one opens
-    // on its own defaults rather than inheriting a set that may mean
-    // something different, or nothing at all, under it. The slate is kept
+    // The models on offer are a property of the system now on show. The slate is kept
     // when the new selection still has it -- switching from 15 X 1 IRV to
     // 9 X 1 IRV under the same bloc model has no reason to forget a deliberate
     // Focal Group choice -- and reset only when it doesn't, which is exactly
     // what happens on a bloc-model switch to a run that doesn't define it.
     // Toggling a model or a focal group redraws without coming through here,
     // so either choice survives everything that leaves it valid.
-    state.models = defaultModels(models);
+    // Voter models follow the same rule as the slate: a deliberate selection
+    // survives any change that leaves some of it available (a ballot-length
+    // switch keeps every model), and falls back to the new selection's
+    // defaults only when none of it applies (e.g. ranked -> cumulative).
+    const kept = models.filter((m) => state.models.has(m.id));
+    state.models = kept.length ? new Set(kept.map((m) => m.id)) : defaultModels(models);
     if (!currentSlates.some((s) => s.id === state.slate)) {
       state.slate = defaultSlateId(selected, currentSlates);
     }
@@ -1396,43 +1424,9 @@ async function mountRun(section, manifest, cache) {
         manifest.palette, state, draw, currentSlates,
       );
     }
-
-    // The boxplot's own control: it changes what fills the boxes, and it changes
-    // which boxes, so it belongs with that figure rather than the shared bar.
-    // Present only while the selected system's own shape has availability data
-    // behind it -- not just whether the run has any at all. A hybrid run's
-    // Combined view has none: candidate pools are a property of a real
-    // district, and the pooled citywide total (numDistricts 0) isn't one, so
-    // checking the whole run would offer a toggle whose chart can only ever
-    // come up empty for that one selection.
-    const source = selected && selected.source;
-    const active = source ? sourceBundle(bundles, source) : bundle;
-    const shapeBoxes = source
-      ? (active.availability?.boxes || [])
-      : (active.availability?.boxes || []).filter(
-        (b) => b.numDistricts === selected.numDistricts && b.winners === selected.winners,
-      );
-    const hasAvailability = shapeBoxes.length > 0;
-    metrics.selectAll('button')
-      .data(hasAvailability
-        ? [{ id: 'winRate', label: 'Win rate' },
-           { id: 'availability', label: 'Candidate availability' }]
-        : [])
-      .join('button')
-      .attr('type', 'button')
-      .attr('class', (d) => `model-toggle${state.metric === d.id ? ' on' : ''}`)
-      .attr('aria-pressed', (d) => state.metric === d.id)
-      .text((d) => d.label)
-      .on('click', function (event, d) {
-        state.metric = d.id;
-        metrics.selectAll('button')
-          .classed('on', (b) => b.id === d.id)
-          .attr('aria-pressed', (b) => b.id === d.id);
-        draw();
-      });
   }
 
-  if (!metrics.empty() || !mount.empty()) refreshControls();
+  if (!mount.empty()) refreshControls();
 
   draw();
   return draw;

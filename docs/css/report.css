@@ -152,6 +152,7 @@ section { scroll-margin-top: 70px; padding-top: .5rem; }
 .stats-table thead th { text-align: left; }
 .stats-table thead th.num { text-align: right; }
 .stats-table tbody tr.focal th, .stats-table tbody tr.focal td { color: #23211d; font-weight: 600; }
+.stats-table tfoot th { text-align: left; }
 .stats-table tfoot th, .stats-table tfoot td {
   border-top: 1px solid var(--sd-gray-light);
   color: var(--sd-gray);
@@ -455,7 +456,9 @@ section { scroll-margin-top: 70px; padding-top: .5rem; }
 .chart svg { width: 100%; height: auto; display: block; }
 .chart .panel-title {
   font-family: "Source Sans Pro", sans-serif;
-  font-size: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
   fill: #23211d;
 }
 .chart .axis text { font-family: "Source Sans Pro", sans-serif; font-size: 10px; fill: var(--sd-ink); }

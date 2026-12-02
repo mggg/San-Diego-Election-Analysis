@@ -16,8 +16,8 @@
 
 import {
   PANEL, FOCAL_MARGIN, seatScale, seatTicks, drawSeatAxis, drawCountAxis, drawGridlines, drawReferenceLine,
-  drawLegend, drawPanelTitle, makeTooltip, emptyState, clearEmptyState,
-  ensure, ensureSvg, motion, barGeometry,
+  drawPanelTitle, makeTooltip, emptyState, clearEmptyState,
+  ensure, ensureSvg, motion, barGeometry, meanSeats, drawMeanLines,
 } from './axes.js';
 
 export function renderHistogram(container, bundle, manifest, view) {
@@ -118,6 +118,14 @@ export function renderHistogram(container, bundle, manifest, view) {
     ))
     .on('mouseleave', () => tooltip.hide());
 
+  drawMeanLines(panel, models.map((m) => ({
+    id: m.id, label: m.label,
+    mean: meanSeats(records.filter((r) => r.mode === m.id)),
+    color: d3.color(palette[m.id] || '#898781').darker(1.2).formatHex(),
+    y1: 0, y2: innerHeight,
+  })).filter((d) => d.mean !== null), x, tooltip, { width: 1, opacity: 0.5, flag: true });
+
   drawReferenceLine(panel, x, slate.proportionalSeats, innerHeight, tooltip,
     slate.proportionalLabel);
+  // The key is shared with the bubble chart beside it, which draws it.
 }

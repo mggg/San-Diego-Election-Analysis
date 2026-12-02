@@ -19,7 +19,7 @@
 import {
   PANEL, FOCAL_MARGIN, seatScale, seatTicks, drawSeatAxis, drawReferenceLine, drawPanelTitle,
   makeTooltip, emptyState, clearEmptyState, drawLegend,
-  ensure, ensureSvg, motion,
+  ensure, ensureSvg, motion, meanSeats, drawMeanLines,
 } from './axes.js';
 
 const MAX_AREA = 260;
@@ -150,7 +150,32 @@ export function renderBubble(container, bundle, manifest, view) {
     ))
     .on('mouseleave', () => tooltip.hide());
 
+  // Each model's mean seat count as a line the full height of the plot, styled
+  // as on the histogram: every model's mean can be read against every row, and
+  // a shift when the ballot length changes shows as the whole line moving.
+  // Thin and half-transparent so the lines don't hide the bubbles they cross;
+  // the flag at the top is what the eye finds.
+  drawMeanLines(panel, models.map((m) => ({
+    id: m.id, label: m.label,
+    mean: meanSeats(records.filter((r) => r.mode === m.id)),
+    color: d3.color(palette[m.id] || '#898781').darker(1.2).formatHex(),
+    y1: 0, y2: innerHeight,
+  })).filter((d) => d.mean !== null), x, tooltip, { width: 1, opacity: 0.5, flag: true });
+
   drawReferenceLine(panel, x, slate.proportionalSeats, innerHeight, tooltip,
     slate.proportionalLabel);
+  /*
+   * One key for both figures in the pair: they draw the same marks (mean lines
+   * and the proportionality line), so the bubble chart draws it for both, as a
+   * full-width row under the pair. Kept inside the pair's row so it hides with
+   * the figures when every group is shown. Outside a pair it falls back to
+   * sitting under this chart alone.
+   */
+  const pair = container.node().closest('.figure-pair');
+  const legendHost = pair
+    ? ensure(d3.select(pair), 'div', 'figure-pair-legend')
+      .classed('col-12', true).style('margin-top', '.25rem')
+    : container;
+  drawLegend(legendHost, slate.proportionalLabel, '▼ Mean seats, by voter model');
 
 }
