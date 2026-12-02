@@ -107,20 +107,6 @@
                in from the run's own systems and voter models. #}
             <div class="run-controls" data-controls="{{ run.slug }}"></div>
 
-            <ul class="nav nav-tabs" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button class="nav-link active" data-bs-toggle="tab"
-                        data-bs-target="#{{ run.slug }}-focal" type="button" role="tab">
-                  Seat outcomes
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" data-bs-toggle="tab"
-                        data-bs-target="#{{ run.slug }}-availability" type="button" role="tab">
-                  Districts by VAP rank
-                </button>
-              </li>
-            </ul>
             <div class="tab-content pt-3">
               <div class="tab-pane fade show active" id="{{ run.slug }}-focal" role="tabpanel">
                 {# One group or every group at once. This governs these figures
@@ -138,12 +124,6 @@
                 <div data-all-groups="{{ run.slug }}" hidden>
                   <div class="chart" data-chart="slate" data-run="{{ run.slug }}"></div>
                 </div>
-              </div>
-              <div class="tab-pane fade" id="{{ run.slug }}-availability" role="tabpanel">
-                {# Which reading fills the boxes; it applies to this figure alone,
-                   so it sits with the figure rather than in the run's control bar. #}
-                <div class="metric-toggles" data-metric="{{ run.slug }}"></div>
-                <div class="chart" data-chart="availability" data-run="{{ run.slug }}"></div>
               </div>
             </div>
             </div>

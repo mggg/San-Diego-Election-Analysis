@@ -253,7 +253,7 @@ def _prop_line_label(group_label: str, iprop: float, total_seats: int) -> str:
     every figure that draws it, so the same dotted line never gets described two
     different ways across the report.
     """
-    return f"{group_label} share of VAP: {iprop * 100:.1f}% ({iprop * total_seats:.1f} seats)"
+    return f"VAP Share: {iprop * 100:.1f}% ({iprop * total_seats:.1f} seats)"
 
 
 def _layout_title_and_legend_bands(fig, title: str, subtitle: Optional[str] = None) -> None:

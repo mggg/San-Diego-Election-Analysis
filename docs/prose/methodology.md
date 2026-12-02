@@ -14,7 +14,7 @@ The table below lists every districting configuration used in this study, writte
 | 1 × 6         |     6 | Single plan      | City Charter Amendment Proposal — 1 × 6 tier, both models                               |
 | 1 × 9         |     9 | Single plan      | Nine Seats At-Large — both models                                                       |
 | 1 × 15        |    15 | Single plan      | Fifteen Seats At-Large STV — both models                                                |
-| 3 × 3         |     9 | ReCom, 100 plans | Basic, Truncation, Diverse Preferences, Low Availability, Low Turnout — all both models |
+| 3 × 3         |     9 | ReCom, 100 plans | Basic, Ballot Length Limit, Diverse Preferences, Low Availability, Low Turnout — all both models |
 | 3 × 4         |    12 | ReCom, 100 plans | Hybrid System — 3 × 4 tier                                                              |
 | 3 × 5         |    15 | ReCom, 100 plans | 3x5 STV (4-bloc); Basic 3 × 5 (2-bloc)                                                  |
 | 5 × 3         |    15 | ReCom, 100 plans | 5x3 STV (4-bloc); Basic 5 × 3 (2-bloc)                                                  |
@@ -124,29 +124,29 @@ The POC bloc is modeled as slightly more cohesive than WHI — 0.89 against 0.80
 | **AAPI** (Asian/NHPI) | 0.15 | 0.03 | 0.80 | 0.02 |
 | **BLK** (Black) | 0.05 | 0.10 | 0.05 | 0.80 |
 
-This matrix is used by the Basic scenarios and their variations — Basic 3 × 3, 3 × 5, 5 × 3, Truncation, Diverse Preferences, Low Availability, and Low Turnout. The Alternative Electoral Systems, At-Large, IRV, and City Charter Amendment Proposal scenarios use the same matrix with one row differing: their Hispanic bloc splits its crossover 0.05 to WAIO and 0.10 to BLK, rather than 0.10 and 0.05.
+This matrix is used by the Basic scenarios and their variations — Basic 3 × 3, 3 × 5, 5 × 3, Ballot Length Limit, Diverse Preferences, Low Availability, and Low Turnout. The Alternative Electoral Systems, At-Large, IRV, and City Charter Amendment Proposal scenarios use the same matrix with one row differing: their Hispanic bloc splits its crossover 0.05 to WAIO and 0.10 to BLK, rather than 0.10 and 0.05.
 
 | bloc ↓ / slate → | WAIO | HIS | AAPI | BLK |
 |---|---|---|---|---|
 | **HIS** (Hispanic) — variant row | 0.05 | 0.80 | 0.05 | 0.10 |
 
-## 3.5 Cambridge Ballot Truncation
+## 3.5 Cambridge Ballot Lengths
 
-The ballots generated in Section 3.4 are, by default, full rankings—every voter ranks every candidate on the slate. However, we introduce a new scenario where voters don't all behave the same way, allowing for incomplete and bullet ballots. We are interested in ballot truncation to measure its impact on minority and majority representation.
+The ballots generated in Section 3.4 are, by default, full rankings—every voter ranks every candidate on the slate. However, we introduce scenarios where voters don't all behave the same way, allowing for incomplete and bullet ballots. We are interested in ballot length limits to measure their impact on minority and majority representation.
 
 It is worth noting that Cambridge has run ranked-choice elections continuously since 1941. Analyzing elections from 2009–2017, we identified a small dispersion in ballot length that varies by community: voters whose first choice was a minority-slate candidate bullet-voted (ranked only one candidate) at a rate of 8.44%, compared to 8.59% for voters whose first choice was a majority-slate candidate. Average ballot length follows a different pattern (5.84 for majority-first ballots versus 6.24 for minority-first ballots). Although these differences are modest, we chose to model the two groups with separate distributions rather than pooling them.
 
-To capture this behavior, we introduce a truncation process calibrated to real ranked-choice ballots from Cambridge, MA's 2009–2017 municipal elections. Using the same structure as VoteKit, we work with two empirical distributions over ballot length: one for ballots that started with a candidate from the historical majority (White) slate, and one for ballots that started with a candidate from the historical minority (Black, Asian, or Hispanic) slate. Finally, the PL and BT preference profiles are truncated to a ballot length uniformly sampled from these empirical distributions.
+To capture this behavior, we introduce a process calibrated to real ranked-choice ballots from Cambridge, MA's 2009–2017 municipal elections. Using the same structure as VoteKit, we work with two empirical distributions over ballot length: one for ballots that started with a candidate from the historical majority (White) slate, and one for ballots that started with a candidate from the historical minority (Black, Asian, or Hispanic) slate. Finally, the PL and BT preference profiles are cut to a ballot length drawn from these empirical distributions.
 
-This process was applied to all scenarios, including the Charter Amendment Proposal in both its four-bloc and two-bloc configurations.
+This process is separate from the Cambridge voter model of Section 3.4. The voter model draws whole ballots from Cambridge data and is available only in four-bloc simulations.
 
-## 3.6 Bounded Ballot Truncation
+## 3.6 Bounded and Fixed Ballot Length Limits
 
-Additionally, this report explores a scenario where voters are not allowed to rank all candidates, but only within a fixed range. To simulate it, we added a variant to the truncation methodology named "Bounded". This methodology subsets the historical Cambridge distribution using a defined lower and upper bound. Using the subset distribution, we sample uniformly to truncate the ballots.
+Additionally, this report explores scenarios where voters are not allowed to rank every candidate. It uses the following approach.
 
-This process was applied to the Charter Amendment proposal, specifically to the 1×9 STV elections and the 3×3 STV elections, to understand its impact on the electoral results. For the 3×3 STV, we defined the range as k to 2k, where k is the number of winners. For the 1×9 STV elections, since the k-to-2k rule does not apply to a single 9-winner district, we instead tested two manually chosen ranges: a bounded range of 6 to 10, and a fixed ballot length of exactly 6.
+**Fixed cap.** A ballot-design rule in which every voter may rank at most *N* candidates, and every ballot is cut after the same *N* choices, with no random draw. It is used in the City Charter Amendment Proposal scenario, where the 1×6 STV contest is run with *N* from 10 down to 4 and compared with Unlimited. The nine 9×1 IRV districts are left unchanged.
 
-Additional details of Truncation methodology can be found in the Appendix.
+Additional details of both approaches can be found in the Appendix.
 
 ## 3.7 Voting Rules
 
