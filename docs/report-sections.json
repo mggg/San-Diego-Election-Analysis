@@ -273,7 +273,7 @@
       ]
     },
     {
-      "_note": "The hybrid charter-amendment run with the ballot-length cap, both bloc models: the combined citywide total or either component contest. 'No Limit' is the full-ballot run with no ballot-length limit; 10 down to 4 cut each ballot in the 1 X 6 STV component to its first N choices, on the same ballots, and leave 9 X 1 IRV alone.",
+      "_note": "The hybrid charter-amendment run with the ballot-length cap, both bloc models: the combined citywide total or either component contest. 'Unlimited' is the full-ballot run with no ballot-length limit; 10 down to 4 cut each ballot in the 1 X 6 STV component to its first N choices, on the same ballots, and leave 9 X 1 IRV alone.",
       "slug": "city-charter-amendment-proposal-truncation",
       "prose": "city-charter-truncation.md",
       "title": "City Charter Amendment Proposal, Ballot Length Limit",
@@ -619,7 +619,7 @@
       "variants": [
         {
           "id": "full",
-          "label": "No Limit"
+          "label": "Unlimited"
         },
         {
           "id": "10",

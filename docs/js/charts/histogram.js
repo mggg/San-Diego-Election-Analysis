@@ -16,7 +16,7 @@
 
 import {
   PANEL, FOCAL_MARGIN, seatScale, seatTicks, drawSeatAxis, drawCountAxis, drawGridlines, drawReferenceLine,
-  drawLegend, drawPanelTitle, makeTooltip, emptyState, clearEmptyState,
+  drawPanelTitle, makeTooltip, emptyState, clearEmptyState,
   ensure, ensureSvg, motion, barGeometry, meanSeats, drawMeanLines,
 } from './axes.js';
 
@@ -127,5 +127,5 @@ export function renderHistogram(container, bundle, manifest, view) {
 
   drawReferenceLine(panel, x, slate.proportionalSeats, innerHeight, tooltip,
     slate.proportionalLabel);
-  drawLegend(container, null, '▼ Mean seats, by voter model');
+  // The key is shared with the bubble chart beside it, which draws it.
 }

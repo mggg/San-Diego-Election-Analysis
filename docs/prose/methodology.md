@@ -144,7 +144,7 @@ This process is separate from the Cambridge voter model of Section 3.4. The vote
 
 Additionally, this report explores scenarios where voters are not allowed to rank every candidate. It uses the following approach.
 
-**Fixed cap.** A ballot-design rule in which every voter may rank at most *N* candidates, and every ballot is cut after the same *N* choices, with no random draw. It is used in the City Charter Amendment Proposal scenario, where the 1×6 STV contest is run with *N* from 10 down to 4 and compared with No Limit. The nine 9×1 IRV districts are left unchanged.
+**Fixed cap.** A ballot-design rule in which every voter may rank at most *N* candidates, and every ballot is cut after the same *N* choices, with no random draw. It is used in the City Charter Amendment Proposal scenario, where the 1×6 STV contest is run with *N* from 10 down to 4 and compared with Unlimited. The nine 9×1 IRV districts are left unchanged.
 
 Additional details of both approaches can be found in the Appendix.
 

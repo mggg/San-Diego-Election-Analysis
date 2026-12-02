@@ -19,7 +19,7 @@ This is the default method (`cambridge_truncation.method = "historical"`), descr
 
 ### A.2 Fixed Ballot Length Cap
 
-This method models a ballot-design rule rather than voter behavior: a jurisdiction that lets each voter rank at most *N* candidates. Unlike A.1, it involves no random draw and does not sort ballots by their first-ranked candidate's slate — every ballot in the affected contest is cut at the same position, and a ballot that is already shorter than *N* is left as it is. It is used for the City Charter Amendment Proposal scenario, where the **Ballot length limit** toggle moves from No Limit to caps of 10 through 4.
+This method models a ballot-design rule rather than voter behavior: a jurisdiction that lets each voter rank at most *N* candidates. Unlike A.1, it involves no random draw and does not sort ballots by their first-ranked candidate's slate — every ballot in the affected contest is cut at the same position, and a ballot that is already shorter than *N* is left as it is. It is used for the City Charter Amendment Proposal scenario, where the **Ballot length limit** toggle moves from Unlimited to caps of 10 through 4.
 
 1. The base run (`City Charter Amendment Proposal - Full Ballots`, and its two-bloc counterpart) uses the charter configuration, so every PL and BT voter ranks every candidate in the district. The two-bloc configuration also includes the Cambridge voter model, whose ballots are drawn from Cambridge data and vary in length. In the 1 X 6 STV contest the candidate pool averages 12.18 candidates in the four-bloc run (between 9 and 15) and 11.98 in the two-bloc run (between 10 and 15), so a full PL or BT ballot ranks about twelve candidates.
 

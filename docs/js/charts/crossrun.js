@@ -270,8 +270,8 @@ export function renderCrossRun(container, manifest, view) {
     const pct = d3.format('.1%')(slate.vapShare);
     const total = seriesId ? seatsOf(seriesId) : 0;
     return total
-      ? `VAP Share: ${pct} (${d3.format('.1f')(slate.vapShare * total)} of ${total} seats)`
-      : `VAP Share: ${pct}`;
+      ? `Proportionality: ${d3.format('.1f')(slate.vapShare * total)} Seats`
+      : `Proportionality: ${pct}`;
   }
 
   function fill(d) {
@@ -358,12 +358,12 @@ export function renderCrossRun(container, manifest, view) {
 }
 
 /*
- * Ballot-length index: how far each cap moves a slate's seats away from No Limit.
+ * Ballot-length index: how far each cap moves a slate's seats away from Unlimited.
  *
  * The cap runs differ from the full-ballot run by fractions of a seat -- a few
  * elections in a thousand -- which no histogram can show, so this draws the
- * difference itself. No Limit ballots are the base, fixed at zero; every other
- * point is (mean seats under that cap) - (mean seats under No Limit) for the same
+ * difference itself. Unlimited ballots are the base, fixed at zero; every other
+ * point is (mean seats under that cap) - (mean seats under Unlimited) for the same
  * contest, slate and voter model. Above the line the cap helps the slate, below
  * it hurts. One line per voter model on show, in that model's colour.
  *
@@ -371,16 +371,17 @@ export function renderCrossRun(container, manifest, view) {
  * of the selected contest under the bloc model on show); this only draws it.
  * Clicking a point moves the section's Ballot length toggle to that cap.
  */
-const INDEX_PANEL = { width: 620, height: 210 };
-const INDEX_MARGIN = { top: 26, right: 92, bottom: 40, left: 58 };
+const INDEX_PANEL = { width: 620, height: 224 };
+// Top margin holds the title and the voting-system subtitle beneath it.
+const INDEX_MARGIN = { top: 40, right: 92, bottom: 40, left: 58 };
 // Smallest half-span of the y axis, in seats. Without a floor a section where
-// every cap is exactly No Limit would divide by zero, and one where they differ by
+// every cap is exactly Unlimited would divide by zero, and one where they differ by
 // a single election would be stretched to look like a landslide.
 const INDEX_MIN_SPAN = 0.01;
 
 const INDEX_MODES = [
-  { id: 'baseline', label: 'Compare to No Limit' },
-  { id: 'proportional', label: 'Compare to Proportionality' },
+  { id: 'baseline', label: 'View by Difference' },
+  { id: 'proportional', label: 'View by Seats' },
 ];
 
 export function renderCapIndex(container, manifest, spec) {
@@ -420,13 +421,13 @@ export function renderCapIndex(container, manifest, spec) {
   /*
    * What the y axis measures.
    *
-   * Against No Limit it is each cap's mean minus that model's own No Limit mean,
+   * Against Unlimited it is each cap's mean minus that model's own Unlimited mean,
    * so the base is zero. Against proportionality it is the mean itself, and the
    * line to read it against is the slate's VAP-proportional share of seats.
    *
    * In the first reading the proportional share has to be turned into the same
-   * units: its distance from the No Limit mean. Models have slightly different
-   * No Limit means, so one line stands for the average of them.
+   * units: its distance from the Unlimited mean. Models have slightly different
+   * Unlimited means, so one line stands for the average of them.
    */
   const val = (p) => (vsProportional ? p.mean : p.delta);
   const baseMean = d3.mean(series, (s) => s.points[0] && s.points[0].mean);
@@ -434,7 +435,7 @@ export function renderCapIndex(container, manifest, spec) {
   const hasRef = Number.isFinite(ref);
 
   // Against proportionality the line is part of the story and sets the range.
-  // Against No Limit it usually sits whole seats from differences of a few
+  // Against Unlimited it usually sits whole seats from differences of a few
   // hundredths; scaling to it would flatten every cap onto the zero line, so it
   // only widens the axis when it is already close, and is otherwise pointed at.
   const near = (v) => Number.isFinite(v) && Math.abs(v) <= 3 * Math.max(INDEX_MIN_SPAN,
@@ -447,7 +448,9 @@ export function renderCapIndex(container, manifest, spec) {
   // A little room either side, so the extreme point and the line are not on the frame.
   const pad = Math.max(INDEX_MIN_SPAN, (hi - lo) * 0.12);
   const y = d3.scaleLinear().domain([lo - pad, hi + pad]).range([innerHeight, 0]).nice(6);
-  const x = d3.scalePoint().domain(variants.map((v) => v.id)).range([0, innerWidth]).padding(0.3);
+  const x = d3.scalePoint().domain(variants.map((v) => v.id)).range([0, innerWidth]).padding(0.5);
+  // Padding 0.5 leaves exactly half a step at each end, so the one-step columns
+  // (stripes, selected band, hover targets) tile the plot from axis to axis.
   const labelOf = new Map(variants.map((v) => [v.id, v.label]));
   const fmtAxis = vsProportional ? fmtMean : fmtDelta;
 
@@ -455,21 +458,41 @@ export function renderCapIndex(container, manifest, spec) {
     .attr('viewBox', `0 0 ${width} ${height}`)
     .attr('role', 'img')
     .attr('aria-label', `${slate.label} seats under each ballot length limit, relative to `
-      + `${vsProportional ? 'proportionality' : 'No Limit'}, ${system.label}`);
+      + `${vsProportional ? 'proportionality' : 'Unlimited'}, ${system.label}`);
   svg.style('max-width', `${width * 1.6}px`).style('margin', '0 auto');
   const panel = ensure(svg, 'g', 'panel').attr('transform', `translate(${margin.left},${margin.top})`);
 
   ensure(panel, 'text', 'panel-title')
-    .attr('x', innerWidth / 2).attr('y', -10).attr('text-anchor', 'middle')
+    .attr('x', innerWidth / 2).attr('y', -24).attr('text-anchor', 'middle')
     .text(vsProportional
-      ? `${system.label}: mean ${slate.label} seats vs proportionality`
-      : `${system.label}: ${slate.label} seats relative to No Limit`);
+      ? `Average ${slate.label} Seats Won by Ballot Length Limit, Compared to Proportionality`
+      : `Difference in Average ${slate.label} Seats Won by Ballot Length Limit`);
+  // The voting system on show, as a subtitle under the title.
+  ensure(panel, 'text', 'panel-subtitle')
+    .attr('class', 'panel-subtitle axis-label')
+    .attr('x', innerWidth / 2).attr('y', -9).attr('text-anchor', 'middle')
+    // Inline style, not a fill attribute: .axis-label's CSS fill would win over it.
+    .style('fill', 'var(--sd-gray)').style('font-size', '11px')
+    .text(system.label);
 
-  // The selected cap, as a pale band behind everything else.
-  const band = Math.min(28, x.step() * 0.8);
+  // Alternate columns shaded like table rows, each spanning the same width as
+  // its hover target, so the column under the cursor is easy to follow up to
+  // the axis label. Drawn first so it sits behind everything else.
+  ensure(panel, 'g', 'index-stripes').selectAll('rect')
+    .data(variants, (v) => v.id)
+    .join('rect')
+    .attr('x', (v) => x(v.id) - x.step() / 2).attr('width', x.step())
+    .attr('y', 0).attr('height', innerHeight)
+    .attr('fill', 'var(--sd-gray-light)')
+    .attr('fill-opacity', (_, i) => (i % 2 === 0 ? 0.32 : 0));
+
+  // The selected cap, as a pale band behind everything but the stripes. It
+  // fills its whole column, the same width as a stripe, so it replaces that
+  // column's shade instead of sitting inside it.
+  const band = x.step();
   const sel = ensure(panel, 'rect', 'index-current')
     .attr('y', 0).attr('height', innerHeight).attr('width', band)
-    .attr('rx', 3).attr('fill', 'var(--sd-gold-soft)');
+    .attr('rx', 0).attr('fill', 'var(--sd-gold-soft)');
   (sel.attr('x') ? motion(sel) : sel).attr('x', x(current) - band / 2);
 
   const ticks = y.ticks(5);
@@ -486,7 +509,7 @@ export function renderCapIndex(container, manifest, spec) {
     .classed('axis-label', true)
     .attr('transform', 'rotate(-90)')
     .attr('x', -innerHeight / 2).attr('y', -46).attr('text-anchor', 'middle')
-    .text(vsProportional ? 'Mean seats' : 'Seats vs No Limit');
+    .text(vsProportional ? `Average ${slate.label} Seats` : `Difference in Average ${slate.label} Seats`);
 
   ensure(panel, 'g', 'seat-axis')
     .classed('axis', true)
@@ -497,25 +520,13 @@ export function renderCapIndex(container, manifest, spec) {
     .attr('x', innerWidth / 2).attr('y', innerHeight + 32).attr('text-anchor', 'middle')
     .text(axisLabel || 'Ballot length');
 
-  // The base: No Limit, drawn heavier than any gridline. Only meaningful when
+  // The base: Unlimited, drawn heavier than any gridline. Only meaningful when
   // the axis is a difference from it.
   const zero = ensure(panel, 'line', 'index-zero')
     .attr('x1', 0).attr('x2', innerWidth)
     .attr('stroke', 'var(--sd-ink)').attr('stroke-width', 1.2)
     .style('display', vsProportional ? 'none' : null);
   motion(zero).attr('y1', y(0)).attr('y2', y(0));
-
-  // Which way is which, in words, so the sign never has to be decoded.
-  ensure(panel, 'text', 'index-up')
-    .attr('class', 'index-up axis-label')
-    .attr('x', 4).attr('y', 10).attr('fill', 'var(--sd-gray)')
-    .style('display', vsProportional ? 'none' : null)
-    .text(`▲ more ${slate.label} seats than No Limit`);
-  ensure(panel, 'text', 'index-down')
-    .attr('class', 'index-down axis-label')
-    .attr('x', 4).attr('y', innerHeight - 5).attr('fill', 'var(--sd-gray)')
-    .style('display', vsProportional ? 'none' : null)
-    .text(`▼ fewer ${slate.label} seats than No Limit`);
 
   const line = d3.line().x((p) => x(p.variant)).y((p) => y(val(p)));
   const colour = (s) => palette[s.model.id] || '#898781';
@@ -531,25 +542,20 @@ export function renderCapIndex(container, manifest, spec) {
     .call((s) => motion(s).attr('d', (d) => line(d.points)));
 
   // Proportionality, in either reading: the dotted line used on the other
-  // figures, labelled at its right-hand end where the plot is quiet.
+  // figures, unlabelled; the tooltip names it. Hidden when it is off the scale.
   const refLine = ensure(panel, 'line', 'index-reference')
     .attr('class', 'index-reference reference-line')
     .attr('x1', 0).attr('x2', innerWidth)
     .style('display', refInRange ? null : 'none');
+  if (refInRange) motion(refLine).attr('y1', y(ref)).attr('y2', y(ref));
+  // Labelled only when comparing to proportionality, where it is the line to
+  // read against: at its right-hand end, just above it.
   const refText = ensure(panel, 'text', 'index-reference-label')
     .attr('class', 'index-reference-label axis-label')
-    .attr('x', innerWidth - 2).attr('text-anchor', 'end')
-    .style('display', hasRef ? null : 'none')
-    .text(`VAP Share: ${d3.format('.1f')(proportionalSeats)} seats`);
-  if (refInRange) {
-    motion(refLine).attr('y1', y(ref)).attr('y2', y(ref));
-    motion(refText).attr('y', y(ref) - 4);
-  } else if (hasRef) {
-    // Off the scale: say where it is rather than rescale the chart to reach it.
-    refText.interrupt().attr('y', ref > 0 ? 10 : innerHeight - 5)
-      .text(`${ref > 0 ? '▲' : '▼'} VAP Share: ${d3.format('.1f')(proportionalSeats)} seats, `
-        + `${fmtDelta(ref)} vs No Limit (off scale)`);
-  }
+    .attr('x', innerWidth - 4).attr('text-anchor', 'end')
+    .style('display', vsProportional && refInRange ? null : 'none')
+    .text(`Proportionality: ${d3.format('.1f')(proportionalSeats)} Seats`);
+  if (vsProportional && refInRange) motion(refText).attr('y', y(ref) - 4);
 
   const points = series.flatMap((s) => s.points.map((p) => ({ ...p, model: s.model, key: `${s.model.id}-${p.variant}` })));
   ensure(panel, 'g', 'index-points').selectAll('circle.index-point')
@@ -574,23 +580,17 @@ export function renderCapIndex(container, manifest, spec) {
     .attr('fill', 'transparent')
     .style('cursor', 'pointer')
     .on('mousemove', (event, v) => {
-      const isBase = v.id === variants[0].id;
+      // Just the limit and each model's average seats there.
+      const head = v.id === variants[0].id ? 'Unlimited: voters may rank every candidate'
+        : `Ballot length limit: rank at most ${v.label}`;
       const rows = series.map((s) => {
         const p = s.points.find((q) => q.variant === v.id);
         if (!p) return '';
-        const against = vsProportional
-          ? `${fmtDelta(p.mean - proportionalSeats)} vs proportional share`
-          : (isBase ? 'base' : `${fmtDelta(p.delta)} vs No Limit`);
-        return `<br>${s.model.label}: ${fmtSeats(p.mean)} seats (${against})`;
+        // Change from Unlimited, the baseline; the Unlimited column has none to show.
+        const change = v.id === variants[0].id ? '' : ` (Change: ${fmtDelta(p.delta)})`;
+        return `<br>${s.model.label}: ${fmtSeats(p.mean)} seats${change}`;
       }).join('');
-      const head = isBase ? 'No Limit: voters may rank every candidate'
-        : `Ballot length limit: rank at most ${v.label}`;
-      const what = `Average ${slate.label} seats across all simulated plans, ${system.label}`;
-      const foot = vsProportional
-        ? `<br><em>Dotted line: VAP-proportional share, ${d3.format('.1f')(proportionalSeats)} seats</em>`
-        : '<br><em>Difference from the same voter model under No Limit</em>';
-      tooltip.show(event, `<strong>${head}</strong><br>${what}${rows}${foot}`
-        + (v.id === current ? '' : '<br><em>Click to view this limit</em>'));
+      tooltip.show(event, `<strong>${head}</strong>${rows}`);
     })
     .on('mouseleave', () => tooltip.hide())
     .on('click', (event, v) => { tooltip.hide(); if (v.id !== current) onSelect(v.id); });
@@ -611,4 +611,16 @@ export function renderCapIndex(container, manifest, spec) {
     .attr('dominant-baseline', 'middle')
     .text((e) => `${e.model.label} ${vsProportional ? fmtMean(e.p.mean) : fmtDelta(e.p.delta)}`)
     .call((s) => motion(s).attr('y', (e) => e.y));
+
+  // What zero means, under the figure. Only in the Unlimited reading: against
+  // proportionality the axis is plain mean seats and there is no zero line.
+  ensure(container, 'p', 'cap-index-caption')
+    .style('display', vsProportional ? 'none' : null)
+    .style('max-width', '44rem').style('margin', '.5rem auto 0')
+    .style('text-align', 'center').style('font-style', 'italic')
+    .style('font-family', '"Source Sans Pro", sans-serif')
+    .style('font-size', '.72rem').style('color', 'var(--sd-gray)')
+    .text(`The baseline of zero is each voter model's average seats with no restriction `
+      + 'to ballot length -- voters may rank every candidate. A point above it means that '
+      + 'ballot length limit gives the group more seats on average; below it, fewer.');
 }

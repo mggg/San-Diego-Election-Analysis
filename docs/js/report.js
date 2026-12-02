@@ -1155,7 +1155,7 @@ async function mountRun(section, manifest, cache) {
       d3.select(content.node().parentNode).insert('ul', () => content.node())
         .attr('class', 'nav nav-tabs').attr('role', 'tablist')
         .html(tab(`${slug}-focal`, 'Seat outcomes', true)
-          + tab(paneId, `${entry.variantLabel || 'Ballot length limit'} effect`, false));
+          + tab(paneId, `${entry.variantLabel || 'Ballot length'} effect`, false));
     }
     const existing = pane.select('div.cap-index-chart');
     return (existing.empty()
@@ -1210,7 +1210,7 @@ async function mountRun(section, manifest, cache) {
         current: state.variant,
         slate: view.slate,
         system: selected,
-        axisLabel: `${entry.variantLabel || 'Variant'}: most candidates a voter may rank`,
+        axisLabel: 'Ballot Length Limit',
         onSelect: switchVariant,
         mode: state.capMode,
         proportionalSeats: view.slate.proportionalSeats,
@@ -1242,8 +1242,7 @@ async function mountRun(section, manifest, cache) {
       slate: baseSlate && {
         ...baseSlate,
         proportionalSeats: baseSlate.vapShare * winners,
-        proportionalLabel: `VAP Share: `
-          + `${d3.format('.1%')(baseSlate.vapShare)} (${d3.format('.1f')(baseSlate.vapShare * winners)} seats)`,
+        proportionalLabel: `Proportionality: ${d3.format('.1f')(baseSlate.vapShare * winners)} Seats`,
       },
       metric: state.metric,
     };

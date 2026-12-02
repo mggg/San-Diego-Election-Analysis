@@ -131,9 +131,9 @@ export function renderSlate(container, bundle, manifest, view) {
       // built with each system's contest winners attached.
       const share = slate.vapShare * (system.winners ?? runMeta.totalSeats);
       drawReferenceLine(g, x, share, innerHeight, tooltip,
-        `VAP Share: ${d3.format('.1%')(slate.vapShare)} (${d3.format('.1f')(share)} seats)`);
+        `Proportionality: ${d3.format('.1f')(share)} Seats`);
     });
 
-  drawLegend(container, 'Each panel: VAP Share (that slate’s share of citywide VAP)',
+  drawLegend(container, 'Each panel: Proportionality (that slate’s share of citywide VAP)',
     '▼ Mean seats, by voter model');
 }
