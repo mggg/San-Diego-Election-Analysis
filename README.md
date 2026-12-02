@@ -25,6 +25,9 @@ uv sync
 
 from the terminal while in the base directory.
 
+Publishing the report (`site/`, see "Publishing" below) also needs Node 24 or
+newer and make, plus Docker for `make up`.
+
 ### 2. Run the Full Pipeline (`run.py`)
 
 There are four ways in, all run from the repository root.
@@ -116,8 +119,8 @@ each stage reading the previous stage's outputs:
 ### 3. Build and view the digital report
 
 The report is a pipeline stage, not a document anyone edits. `run.py` rebuilds it
-at the end of every run, so the ordinary way to publish new results is simply to
-run the config.
+at the end of every run, so the ordinary way to publish new results is to run the
+config and then redeploy the site (`make deploy` in `site/`, see "Publishing" below).
 
 To rebuild it from the artifacts already in `outputs/` without re-simulating:
 
@@ -143,7 +146,8 @@ uv run python -m http.server -d docs 8000
 ```
 
 then open <http://localhost:8000>. (Opening the file directly shows a message
-saying this rather than failing silently.)
+saying this rather than failing silently.) Served this way there is no
+password; the password lives in the site below.
 
 #### What is generated and what is written by hand
 
@@ -157,8 +161,42 @@ saying this rather than failing silently.)
 
 Adding a run therefore changes `manifest.json`, not any HTML.
 
-`docs/` is what GitHub Pages serves (**Settings → Pages → branch `main`, folder
-`/docs`**), so it is committed rather than ignored.
+#### Publishing: the password-protected site
+
+`site/` is a small SvelteKit app that publishes `docs/` at
+<https://san-diego.districtr-ddri.org/>, on Cloudflare Workers, behind one shared
+password (`SITE_PASSWORD`). `src/hooks.server.ts` sends anyone without the
+sign-in cookie to `/login`. The page, `data/` and `assets/*.png` are compiled
+into the Worker (`src/routes/[...file]/+server.ts`) rather than served as static
+files, because Cloudflare serves static files without running the hook. Setting
+`assets.run_worker_first` doesn't change that, so keep them out of `static/`.
+Only `docs/css`, `docs/js` and `docs/fonts` are public: `npm run static` copies
+them into `site/static/` before every dev run and build. Figures must be PNGs;
+other image types aren't served. Nothing in `docs/` changes for this, so rebuild
+the report as usual and redeploy.
+
+Put `SITE_PASSWORD=...` in `site/.env` (gitignored), then from `site/`:
+
+| | |
+| --- | --- |
+| `make dev` | Vite dev server, <http://localhost:5173> |
+| `make preview` | The built Worker under workerd, <http://localhost:8787> |
+| `make up` / `make down` | The same as `preview`, in Docker (`compose.yaml`) |
+| `make check` | Type-check |
+| `make test` | Unit tests for the sign-in logic (`src/lib/auth.test.ts`) |
+| `make deploy` | Build and deploy (first `npx wrangler login`) |
+
+Set the password on Cloudflare once with `npx wrangler secret put SITE_PASSWORD`,
+or under the Worker's **Settings → Variables and Secrets** as type **Secret** (the
+next deploy deletes a Text variable). Deploys fail until it is set. Use a long
+random password, such as the output of `openssl rand -base64 18`: the sign-in
+rate limit only slows guessing down. Changing the password signs everyone out.
+To deploy on every push instead, open the existing `san-diego-election-report`
+Worker and connect the repo under **Settings → Builds**, with root directory
+`site`, build command `npm run build`, and deploy command `npx wrangler deploy`.
+
+`docs/` is committed rather than ignored. **This repo is public**, so anything
+committed under `docs/` can be read on GitHub whatever the password is.
 
 ## Configuration
 
