@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+"
         crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="css/report.css?v=e0534a4a36">
+  <link rel="stylesheet" href="css/report.css?v=c7df127089">
 </head>
 
 <body data-bs-spy="scroll" data-bs-target="#toc-nav" data-bs-offset="90" tabindex="0">
@@ -62,10 +62,10 @@
             <a class="nav-link" href="#run-basic-3-x-3">Warmup - 3 X 3 STV</a>
             <a class="nav-link" href="#run-city-charter-amendment-proposal">City Charter Amendment Proposal</a>
             <a class="nav-link" href="#run-alternative-electoral-systems">Alternative Electoral Systems</a>
-            <a class="nav-link" href="#run-basic-3-x-3-truncation">3 X 3 STV, Truncation</a>
+            <a class="nav-link" href="#run-basic-3-x-3-truncation">3 X 3 STV, Ballot Length Limit</a>
             <a class="nav-link" href="#run-basic-3-x-3-waio-low-polarization">3 X 3 STV, More White Crossover</a>
             <a class="nav-link" href="#run-city-charter-amendment-proposal-waio-low-polarization">City Charter Amendment Proposal, More White Crossover</a>
-            <a class="nav-link" href="#run-city-charter-amendment-proposal-truncation">City Charter Amendment Proposal, Truncation</a>
+            <a class="nav-link" href="#run-city-charter-amendment-proposal-truncation">City Charter Amendment Proposal, Ballot Length Limit</a>
           </nav>
           <a class="nav-link" href="#comparison">Cross-Run Comparison</a>
           <a class="nav-link" href="#appendix">Appendix</a>
@@ -85,7 +85,7 @@ This report seeks to work with the most recent demographic data from the 2020 Ce
           <p>In 2011, the City of San Diego implemented, for the first time, a nine-district plan with single-member district representation (<a href="https://en.wikipedia.org/wiki/2012_San_Diego_elections">2012 San Diego elections</a>). The city has kept this structure of nine districts and nine councilmembers. In 2021, it redrew its district boundaries using data from the <a href="https://www.kpbs.org/news/midday-edition/2021/12/16/san-diego-finalizes-new-map-of-city-council-districts">2020 Census</a>. Redistricting is carried out by the city's independent <a href="https://www.sandiego.gov/redistricting-commission">Redistricting Commission</a>, which was created by the <a href="https://docs.sandiego.gov/citycharter/Article%20II.pdf">City Charter</a> in 1992.</p>
 <p>San Diego also uses staggered elections on a four-year cycle: even-numbered districts (2, 4, 6, 8) and odd-numbered districts (1, 3, 5, 7, 9) are elected in alternating election years. The city uses a two-round system, with a primary in June followed by a November runoff between the top two candidates in each district.</p>
 <p>Given this system, it is worth analyzing how proportionality for minority communities could be improved. White and Hispanic voters appear to achieve at least proportional representation regularly. The Asian population appears to be growing, yet it remains consistently underrepresented in city government. Black voters have seen consistent representation of their preferred candidates over time with one candidate, primarily in District 4.</p>
-<p>This report uses new and updated tools, such as <a href="https://github.com/mggg/GerryChain">GerryChain</a> and <a href="https://github.com/mggg/VoteKit">VoteKit</a>, to simulate a variety of electoral systems and scenarios. Primarily, we examine simulations of multi-member districts elected by <a href="https://en.wikipedia.org/wiki/Single_transferable_vote">Single Transferable Vote (STV)</a>, low target-bloc turnout, and Cambridge ballot truncation.</p>
+<p>This report uses new and updated tools, such as <a href="https://github.com/mggg/GerryChain">GerryChain</a> and <a href="https://github.com/mggg/VoteKit">VoteKit</a>, to simulate a variety of electoral systems and scenarios. Primarily, we examine simulations of multi-member districts elected by <a href="https://en.wikipedia.org/wiki/Single_transferable_vote">Single Transferable Vote (STV)</a>, low target-bloc turnout, and Cambridge ballot limits.</p>
 
         </section>
         <section id="methodology" class="prose mb-5">
@@ -133,7 +133,7 @@ This report seeks to work with the most recent demographic data from the 2020 Ce
   <td>3 × 3</td>
   <td style="text-align:right">9</td>
   <td>ReCom, 100 plans</td>
-  <td>Basic, Truncation, Diverse Preferences, Low Availability, Low Turnout — all both models</td>
+  <td>Basic, Ballot Length Limit, Diverse Preferences, Low Availability, Low Turnout — all both models</td>
 </tr>
 <tr>
   <td>3 × 4</td>
@@ -343,7 +343,7 @@ $$</div>
 </tr>
 </tbody>
 </table>
-<p>This matrix is used by the Basic scenarios and their variations — Basic 3 × 3, 3 × 5, 5 × 3, Truncation, Diverse Preferences, Low Availability, and Low Turnout. The Alternative Electoral Systems, At-Large, IRV, and City Charter Amendment Proposal scenarios use the same matrix with one row differing: their Hispanic bloc splits its crossover 0.05 to WAIO and 0.10 to BLK, rather than 0.10 and 0.05.</p>
+<p>This matrix is used by the Basic scenarios and their variations — Basic 3 × 3, 3 × 5, 5 × 3, Ballot Length Limit, Diverse Preferences, Low Availability, and Low Turnout. The Alternative Electoral Systems, At-Large, IRV, and City Charter Amendment Proposal scenarios use the same matrix with one row differing: their Hispanic bloc splits its crossover 0.05 to WAIO and 0.10 to BLK, rather than 0.10 and 0.05.</p>
 <table>
 <thead>
 <tr>
@@ -364,15 +364,15 @@ $$</div>
 </tr>
 </tbody>
 </table>
-<h2>3.5 Cambridge Ballot Truncation</h2>
-<p>The ballots generated in Section 3.4 are, by default, full rankings—every voter ranks every candidate on the slate. However, we introduce a new scenario where voters don't all behave the same way, allowing for incomplete and bullet ballots. We are interested in ballot truncation to measure its impact on minority and majority representation.</p>
+<h2>3.5 Cambridge Ballot Lengths</h2>
+<p>The ballots generated in Section 3.4 are, by default, full rankings—every voter ranks every candidate on the slate. However, we introduce scenarios where voters don't all behave the same way, allowing for incomplete and bullet ballots. We are interested in ballot length limits to measure their impact on minority and majority representation.</p>
 <p>It is worth noting that Cambridge has run ranked-choice elections continuously since 1941. Analyzing elections from 2009–2017, we identified a small dispersion in ballot length that varies by community: voters whose first choice was a minority-slate candidate bullet-voted (ranked only one candidate) at a rate of 8.44%, compared to 8.59% for voters whose first choice was a majority-slate candidate. Average ballot length follows a different pattern (5.84 for majority-first ballots versus 6.24 for minority-first ballots). Although these differences are modest, we chose to model the two groups with separate distributions rather than pooling them.</p>
-<p>To capture this behavior, we introduce a truncation process calibrated to real ranked-choice ballots from Cambridge, MA's 2009–2017 municipal elections. Using the same structure as VoteKit, we work with two empirical distributions over ballot length: one for ballots that started with a candidate from the historical majority (White) slate, and one for ballots that started with a candidate from the historical minority (Black, Asian, or Hispanic) slate. Finally, the PL and BT preference profiles are truncated to a ballot length uniformly sampled from these empirical distributions.</p>
-<p>This process was applied to all scenarios, including the Charter Amendment Proposal in both its four-bloc and two-bloc configurations.</p>
-<h2>3.6 Bounded Ballot Truncation</h2>
-<p>Additionally, this report explores a scenario where voters are not allowed to rank all candidates, but only within a fixed range. To simulate it, we added a variant to the truncation methodology named &quot;Bounded&quot;. This methodology subsets the historical Cambridge distribution using a defined lower and upper bound. Using the subset distribution, we sample uniformly to truncate the ballots.</p>
-<p>This process was applied to the Charter Amendment proposal, specifically to the 1×9 STV elections and the 3×3 STV elections, to understand its impact on the electoral results. For the 3×3 STV, we defined the range as k to 2k, where k is the number of winners. For the 1×9 STV elections, since the k-to-2k rule does not apply to a single 9-winner district, we instead tested two manually chosen ranges: a bounded range of 6 to 10, and a fixed ballot length of exactly 6.</p>
-<p>Additional details of Truncation methodology can be found in the Appendix.</p>
+<p>To capture this behavior, we introduce a process calibrated to real ranked-choice ballots from Cambridge, MA's 2009–2017 municipal elections. Using the same structure as VoteKit, we work with two empirical distributions over ballot length: one for ballots that started with a candidate from the historical majority (White) slate, and one for ballots that started with a candidate from the historical minority (Black, Asian, or Hispanic) slate. Finally, the PL and BT preference profiles are cut to a ballot length drawn from these empirical distributions.</p>
+<p>This process is separate from the Cambridge voter model of Section 3.4. The voter model draws whole ballots from Cambridge data and is available only in four-bloc simulations.</p>
+<h2>3.6 Bounded and Fixed Ballot Length Limits</h2>
+<p>Additionally, this report explores scenarios where voters are not allowed to rank every candidate. It uses the following approach.</p>
+<p><strong>Fixed cap.</strong> A ballot-design rule in which every voter may rank at most <em>N</em> candidates, and every ballot is cut after the same <em>N</em> choices, with no random draw. It is used in the City Charter Amendment Proposal scenario, where the 1×6 STV contest is run with <em>N</em> from 10 down to 4 and compared with Unlimited. The nine 9×1 IRV districts are left unchanged.</p>
+<p>Additional details of both approaches can be found in the Appendix.</p>
 <h2>3.7 Voting Rules</h2>
 <p>Elections for each district are simulated using VoteKit's Elections module. We use the following voting rules with the corresponding district configurations:</p>
 <table>
@@ -420,20 +420,6 @@ $$</div>
 
             <div class="run-controls" data-controls="basic-3-x-3"></div>
 
-            <ul class="nav nav-tabs" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button class="nav-link active" data-bs-toggle="tab"
-                        data-bs-target="#basic-3-x-3-focal" type="button" role="tab">
-                  Seat outcomes
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" data-bs-toggle="tab"
-                        data-bs-target="#basic-3-x-3-availability" type="button" role="tab">
-                  Districts by VAP rank
-                </button>
-              </li>
-            </ul>
             <div class="tab-content pt-3">
               <div class="tab-pane fade show active" id="basic-3-x-3-focal" role="tabpanel">
                 <div class="metric-toggles" data-view="basic-3-x-3"></div>
@@ -449,10 +435,6 @@ $$</div>
                   <div class="chart" data-chart="slate" data-run="basic-3-x-3"></div>
                 </div>
               </div>
-              <div class="tab-pane fade" id="basic-3-x-3-availability" role="tabpanel">
-                <div class="metric-toggles" data-metric="basic-3-x-3"></div>
-                <div class="chart" data-chart="availability" data-run="basic-3-x-3"></div>
-              </div>
             </div>
             </div>
             <aside class="run-params" data-params="basic-3-x-3"></aside>
@@ -465,20 +447,6 @@ $$</div>
 
             <div class="run-controls" data-controls="city-charter-amendment-proposal"></div>
 
-            <ul class="nav nav-tabs" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button class="nav-link active" data-bs-toggle="tab"
-                        data-bs-target="#city-charter-amendment-proposal-focal" type="button" role="tab">
-                  Seat outcomes
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" data-bs-toggle="tab"
-                        data-bs-target="#city-charter-amendment-proposal-availability" type="button" role="tab">
-                  Districts by VAP rank
-                </button>
-              </li>
-            </ul>
             <div class="tab-content pt-3">
               <div class="tab-pane fade show active" id="city-charter-amendment-proposal-focal" role="tabpanel">
                 <div class="metric-toggles" data-view="city-charter-amendment-proposal"></div>
@@ -494,10 +462,6 @@ $$</div>
                   <div class="chart" data-chart="slate" data-run="city-charter-amendment-proposal"></div>
                 </div>
               </div>
-              <div class="tab-pane fade" id="city-charter-amendment-proposal-availability" role="tabpanel">
-                <div class="metric-toggles" data-metric="city-charter-amendment-proposal"></div>
-                <div class="chart" data-chart="availability" data-run="city-charter-amendment-proposal"></div>
-              </div>
             </div>
             </div>
             <aside class="run-params" data-params="city-charter-amendment-proposal"></aside>
@@ -510,20 +474,6 @@ $$</div>
 
             <div class="run-controls" data-controls="alternative-electoral-systems"></div>
 
-            <ul class="nav nav-tabs" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button class="nav-link active" data-bs-toggle="tab"
-                        data-bs-target="#alternative-electoral-systems-focal" type="button" role="tab">
-                  Seat outcomes
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" data-bs-toggle="tab"
-                        data-bs-target="#alternative-electoral-systems-availability" type="button" role="tab">
-                  Districts by VAP rank
-                </button>
-              </li>
-            </ul>
             <div class="tab-content pt-3">
               <div class="tab-pane fade show active" id="alternative-electoral-systems-focal" role="tabpanel">
                 <div class="metric-toggles" data-view="alternative-electoral-systems"></div>
@@ -539,36 +489,18 @@ $$</div>
                   <div class="chart" data-chart="slate" data-run="alternative-electoral-systems"></div>
                 </div>
               </div>
-              <div class="tab-pane fade" id="alternative-electoral-systems-availability" role="tabpanel">
-                <div class="metric-toggles" data-metric="alternative-electoral-systems"></div>
-                <div class="chart" data-chart="availability" data-run="alternative-electoral-systems"></div>
-              </div>
             </div>
             </div>
             <aside class="run-params" data-params="alternative-electoral-systems"></aside>
           </section>
           <section id="run-basic-3-x-3-truncation" class="run mb-5" data-run="basic-3-x-3-truncation">
             <div class="run-main">
-            <h3 class="h4 mt-4">3 X 3 STV, Truncation</h3>
+            <h3 class="h4 mt-4">3 X 3 STV, Ballot Length Limit</h3>
             <div class="run-prose"><p>Often times, elections using a form of RCV limit the number of candidates that voters can rank on their ballots - even for elections with large candidate pools. In this scenario, we ask how the electoral system modeled in the Basic scenario would be impacted if we set a minimum and maximum ballot length in each of the 3 X 3 STV district contests. We run two different simulations; one of them sets the maximum ballot length to six, and the other pins it to 10 ranked candidates. In each simulation, we enforce a minimum ballot length of three since each district has three seats available.</p>
 </div>
 
             <div class="run-controls" data-controls="basic-3-x-3-truncation"></div>
 
-            <ul class="nav nav-tabs" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button class="nav-link active" data-bs-toggle="tab"
-                        data-bs-target="#basic-3-x-3-truncation-focal" type="button" role="tab">
-                  Seat outcomes
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" data-bs-toggle="tab"
-                        data-bs-target="#basic-3-x-3-truncation-availability" type="button" role="tab">
-                  Districts by VAP rank
-                </button>
-              </li>
-            </ul>
             <div class="tab-content pt-3">
               <div class="tab-pane fade show active" id="basic-3-x-3-truncation-focal" role="tabpanel">
                 <div class="metric-toggles" data-view="basic-3-x-3-truncation"></div>
@@ -584,10 +516,6 @@ $$</div>
                   <div class="chart" data-chart="slate" data-run="basic-3-x-3-truncation"></div>
                 </div>
               </div>
-              <div class="tab-pane fade" id="basic-3-x-3-truncation-availability" role="tabpanel">
-                <div class="metric-toggles" data-metric="basic-3-x-3-truncation"></div>
-                <div class="chart" data-chart="availability" data-run="basic-3-x-3-truncation"></div>
-              </div>
             </div>
             </div>
             <aside class="run-params" data-params="basic-3-x-3-truncation"></aside>
@@ -600,20 +528,6 @@ $$</div>
 
             <div class="run-controls" data-controls="basic-3-x-3-waio-low-polarization"></div>
 
-            <ul class="nav nav-tabs" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button class="nav-link active" data-bs-toggle="tab"
-                        data-bs-target="#basic-3-x-3-waio-low-polarization-focal" type="button" role="tab">
-                  Seat outcomes
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" data-bs-toggle="tab"
-                        data-bs-target="#basic-3-x-3-waio-low-polarization-availability" type="button" role="tab">
-                  Districts by VAP rank
-                </button>
-              </li>
-            </ul>
             <div class="tab-content pt-3">
               <div class="tab-pane fade show active" id="basic-3-x-3-waio-low-polarization-focal" role="tabpanel">
                 <div class="metric-toggles" data-view="basic-3-x-3-waio-low-polarization"></div>
@@ -629,10 +543,6 @@ $$</div>
                   <div class="chart" data-chart="slate" data-run="basic-3-x-3-waio-low-polarization"></div>
                 </div>
               </div>
-              <div class="tab-pane fade" id="basic-3-x-3-waio-low-polarization-availability" role="tabpanel">
-                <div class="metric-toggles" data-metric="basic-3-x-3-waio-low-polarization"></div>
-                <div class="chart" data-chart="availability" data-run="basic-3-x-3-waio-low-polarization"></div>
-              </div>
             </div>
             </div>
             <aside class="run-params" data-params="basic-3-x-3-waio-low-polarization"></aside>
@@ -645,20 +555,6 @@ $$</div>
 
             <div class="run-controls" data-controls="city-charter-amendment-proposal-waio-low-polarization"></div>
 
-            <ul class="nav nav-tabs" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button class="nav-link active" data-bs-toggle="tab"
-                        data-bs-target="#city-charter-amendment-proposal-waio-low-polarization-focal" type="button" role="tab">
-                  Seat outcomes
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" data-bs-toggle="tab"
-                        data-bs-target="#city-charter-amendment-proposal-waio-low-polarization-availability" type="button" role="tab">
-                  Districts by VAP rank
-                </button>
-              </li>
-            </ul>
             <div class="tab-content pt-3">
               <div class="tab-pane fade show active" id="city-charter-amendment-proposal-waio-low-polarization-focal" role="tabpanel">
                 <div class="metric-toggles" data-view="city-charter-amendment-proposal-waio-low-polarization"></div>
@@ -674,36 +570,18 @@ $$</div>
                   <div class="chart" data-chart="slate" data-run="city-charter-amendment-proposal-waio-low-polarization"></div>
                 </div>
               </div>
-              <div class="tab-pane fade" id="city-charter-amendment-proposal-waio-low-polarization-availability" role="tabpanel">
-                <div class="metric-toggles" data-metric="city-charter-amendment-proposal-waio-low-polarization"></div>
-                <div class="chart" data-chart="availability" data-run="city-charter-amendment-proposal-waio-low-polarization"></div>
-              </div>
             </div>
             </div>
             <aside class="run-params" data-params="city-charter-amendment-proposal-waio-low-polarization"></aside>
           </section>
           <section id="run-city-charter-amendment-proposal-truncation" class="run mb-5" data-run="city-charter-amendment-proposal-truncation">
             <div class="run-main">
-            <h3 class="h4 mt-4">City Charter Amendment Proposal, Truncation</h3>
-            <div class="run-prose"><p>Elections that use ranked ballots often limit how many candidates a voter may rank, even when the candidate pool is large. In this scenario, we ask what such a limit would mean for the electoral system in the City Charter Amendment Proposal. We generate one set of ballots in which every voter ranks every candidate, shown here as Full, and then cut each ballot in the 1 X 6 STV component to its first N choices, for N from 10 down to 4. Because every option uses the same ballots, any difference between options comes from the ballot-length limit alone. The nine single-winner IRV districts are left untouched, so their results, and the candidate pools in every district, are the same under every option. Use the ballot length toggle to change the &quot;cap&quot; of the ballot. You'll notice that even shifting from &quot;full&quot; to four has minimal - nearly imperceptible - effects on the seat distribution across voter blocs and models. An additional visualization has been added to help better demonstrate the slight changes that occur on average when ballots are capped at a certain length.</p>
+            <h3 class="h4 mt-4">City Charter Amendment Proposal, Ballot Length Limit</h3>
+            <div class="run-prose"><p>Elections that use ranked ballots often limit how many candidates a voter may rank, even when the candidate pool is large. In this scenario, we ask what such a limit would mean for the electoral system in the City Charter Amendment Proposal. We generate one set of ballots in which every voter ranks every candidate, shown here as Unlimited, and then cut each ballot in the 1 X 6 STV component to its first N choices, for N from 10 down to 4. Because every option uses the same ballots, any difference between options comes from the ballot-length limit alone. The nine single-winner IRV districts are left untouched, so their results, and the candidate pools in every district, are the same under every option. Use the ballot length limit toggle to change the &quot;cap&quot; of the ballot. You'll notice that even shifting from &quot;Unlimited&quot; to four has minimal - nearly imperceptible - effects on the seat distribution across voter blocs and models. An additional visualization has been added to help better demonstrate the slight changes that occur on average when ballots are capped at a certain length.</p>
 </div>
 
             <div class="run-controls" data-controls="city-charter-amendment-proposal-truncation"></div>
 
-            <ul class="nav nav-tabs" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button class="nav-link active" data-bs-toggle="tab"
-                        data-bs-target="#city-charter-amendment-proposal-truncation-focal" type="button" role="tab">
-                  Seat outcomes
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" data-bs-toggle="tab"
-                        data-bs-target="#city-charter-amendment-proposal-truncation-availability" type="button" role="tab">
-                  Districts by VAP rank
-                </button>
-              </li>
-            </ul>
             <div class="tab-content pt-3">
               <div class="tab-pane fade show active" id="city-charter-amendment-proposal-truncation-focal" role="tabpanel">
                 <div class="metric-toggles" data-view="city-charter-amendment-proposal-truncation"></div>
@@ -719,10 +597,6 @@ $$</div>
                   <div class="chart" data-chart="slate" data-run="city-charter-amendment-proposal-truncation"></div>
                 </div>
               </div>
-              <div class="tab-pane fade" id="city-charter-amendment-proposal-truncation-availability" role="tabpanel">
-                <div class="metric-toggles" data-metric="city-charter-amendment-proposal-truncation"></div>
-                <div class="chart" data-chart="availability" data-run="city-charter-amendment-proposal-truncation"></div>
-              </div>
             </div>
             </div>
             <aside class="run-params" data-params="city-charter-amendment-proposal-truncation"></aside>
@@ -737,20 +611,25 @@ $$</div>
 
         <section id="appendix" class="prose mb-5">
           <h2>Appendix</h2>
-          <h2>A. Ballot Truncation Methodology</h2>
-<p>Both truncation methods described below act as a second pass over an already-generated PL or BT profile (Section 3.4): they never change which candidates a voter prefers or in what order, only how far down that ranking the ballot is cut off. Both also classify a ballot by its <em>first-ranked candidate's</em> slate rather than by the voter's bloc — a minority-bloc voter whose cohesion draw happened to put a majority candidate first is truncated using the majority distribution, matching how the underlying Cambridge data itself was split. A run's config pools every candidate slate into two groups, <code>majority_slates</code> and <code>minority_slates</code>, and each ballot's truncation length is then drawn independently for every voter who cast it. For instance, a ballot cast by 40 identical voters produces 40 independent length draws, not one length applied to all 40.</p>
-<h3>A.1 Cambridge Historical Truncation</h3>
-<p>This is the default method (<code>cambridge_truncation.method = &quot;historical&quot;</code>), used for the Section 3.5 scenarios.</p>
+          <h2>A. Additional Ballot Limit Methodology</h2>
+<p>This appendix describes two ways of limiting how many candidates a ballot ranks. They work differently: the first is a random draw modeled on real Cambridge ballots, and the second is a fixed cap applied to every ballot. Both act as a second pass over an already-generated PL or BT profile (Section 3.4) and never change which candidates a voter prefers or in what order, only how far down that ranking the ballot is cut off.</p>
+<ul>
+<li><strong>Cambridge-based random draw (A.1)</strong>, with a default and a bounded variant, draws a random ballot length for each voter. The distribution it draws from depends on the slate of the ballot's <em>first-ranked</em> candidate, not on the voter's bloc: a minority-bloc voter whose cohesion draw happened to put a majority candidate first is cut using the majority distribution, matching how the Cambridge data itself was split. A run's config pools every candidate slate into two groups, <code>majority_slates</code> and <code>minority_slates</code>, and the length is drawn independently for every voter who cast a ballot. For instance, a ballot cast by 40 identical voters produces 40 independent length draws, not one length applied to all 40.</li>
+<li><strong>Fixed cap (A.2)</strong> involves no random draw and no distinction between slates. Every ballot in the affected contest is cut after the same number of choices, so the result is the same each time it is applied.</li>
+</ul>
+<h3>A.1 Cambridge-Based Random Draw</h3>
+<p>This is the default method (<code>cambridge_truncation.method = &quot;historical&quot;</code>), described in Section 3.5. Its bounded variant (<code>method = &quot;bounded&quot;</code>, with a <code>min_length</code> and a <code>max_length</code>) is described at the end of this section.</p>
 <ol>
 <li><p><strong>Reduce the historical shapes to this district.</strong> Cambridge's 2009–2017 municipal elections recorded, as Cast Vote Records, the full <em>shape</em> of each ballot — not just its length, but which slate occupied each position — separately for ballots that started with the historical majority (&quot;W&quot;) slate and ballots that started with the historical minority (&quot;C&quot;) slate. VoteKit ships these two shape distributions and a reduction routine (<code>_reduce_ballot_pmfs</code>) that rescales a shape distribution to a target candidate count. We call that routine against a stand-in two-slate config whose &quot;majority&quot; and &quot;minority&quot; slates are this district's actual pooled candidate lists.</p>
 </li>
-<li><p><strong>Collapse to a length marginal.</strong> Truncation only needs to know how many candidates a ballot ranks, so each reduced shape distribution is collapsed to <code>{length: probability}</code> by summing the probability of every shape of a given length. This generates two distributions, one for majority-first ballots and one for minority-first ballots, where we are going to sample.</p>
+<li><p><strong>Collapse to a length marginal.</strong> The ballot limit only needs to know how many candidates a ballot ranks, so each reduced shape distribution is collapsed to <code>{length: probability}</code> by summing the probability of every shape of a given length. This gives two distributions, one for majority-first ballots and one for minority-first ballots, which the next step samples from.</p>
 </li>
-<li><p><strong>Sample a length per voter.</strong> For each already-generated ballot (PL and BT), its first choice determines whether it draws from the majority or minority distribution. Every voter who cast that exact ranking (the ballot's weight) draws an independent length from that distribution, and the ranking is cut to that length—or left at its full length if the sampled length is longer than the ballot already is. The truncated ballots are then re-grouped into a new profile with the same candidate set.</p>
+<li><p><strong>Sample a length per voter.</strong> For each already-generated ballot (PL and BT), its first choice determines whether it draws from the majority or minority distribution. Every voter who cast that exact ranking (the ballot's weight) draws an independent length from that distribution, and the ranking is cut to that length—or left at its full length if the sampled length is longer than the ballot already is. The shortened ballots are then re-grouped into a new profile with the same candidate set.</p>
 </li>
 </ol>
-<h3>A.2 Cap Truncation</h3>
-<p>This method models a ballot-design rule rather than voter behavior: a jurisdiction that lets each voter rank at most <em>N</em> candidates. Unlike A.1, it involves no random draw and does not sort ballots by their first-ranked candidate's slate — every ballot in the affected contest is cut at the same position, and a ballot that is already shorter than <em>N</em> is left as it is. It is used for the City Charter Truncation scenario, where the <strong>Ballot length</strong> toggle moves from Full ballots to caps of 10 through 4.</p>
+<p><strong>Bounded variant.</strong> Before step 3, each length distribution is restricted to lengths between <code>min_length</code> and <code>max_length</code>, and the length for each voter is drawn from that restricted distribution. Everything else is unchanged. A run can set a different range for each tier of a hybrid election (<code>tier_overrides</code>), and the 3×3 STV scenario uses 3 to 6, that is, k to 2k for k = 3 winners.</p>
+<h3>A.2 Fixed Ballot Length Cap</h3>
+<p>This method models a ballot-design rule rather than voter behavior: a jurisdiction that lets each voter rank at most <em>N</em> candidates. Unlike A.1, it involves no random draw and does not sort ballots by their first-ranked candidate's slate — every ballot in the affected contest is cut at the same position, and a ballot that is already shorter than <em>N</em> is left as it is. It is used for the City Charter Amendment Proposal scenario, where the <strong>Ballot length limit</strong> toggle moves from Unlimited to caps of 10 through 4.</p>
 <ol>
 <li><p>The base run (<code>City Charter Amendment Proposal - Full Ballots</code>, and its two-bloc counterpart) uses the charter configuration, so every PL and BT voter ranks every candidate in the district. The two-bloc configuration also includes the Cambridge voter model, whose ballots are drawn from Cambridge data and vary in length. In the 1 X 6 STV contest the candidate pool averages 12.18 candidates in the four-bloc run (between 9 and 15) and 11.98 in the two-bloc run (between 10 and 15), so a full PL or BT ballot ranks about twelve candidates.</p>
 </li>
@@ -769,7 +648,7 @@ $$</div>
     <div class="container-xl text-center">
       <p class="mb-1">Data and Democracy Research Initiative — San Diego City Council Election Analysis</p>
       <p class="mb-1"><a href="https://github.com/mggg/San-Diego-Election-Analysis" target="_blank" rel="noopener">View the repository on GitHub</a></p>
-      <p class="generated mb-0">Generated 2026-11-19T21:07:10+00:00</p>
+      <p class="generated mb-0">Generated 2026-12-01T16:41:07+00:00</p>
     </div>
   </footer>
 
@@ -802,15 +681,15 @@ $$</div>
 
   <script type="importmap">{
  "imports": {
-  "./js/charts/availability.js": "./js/charts/availability.js?v=e0534a4a36",
-  "./js/charts/axes.js": "./js/charts/axes.js?v=e0534a4a36",
-  "./js/charts/bubble.js": "./js/charts/bubble.js?v=e0534a4a36",
-  "./js/charts/crossrun.js": "./js/charts/crossrun.js?v=e0534a4a36",
-  "./js/charts/histogram.js": "./js/charts/histogram.js?v=e0534a4a36",
-  "./js/charts/slate.js": "./js/charts/slate.js?v=e0534a4a36",
-  "./js/report.js": "./js/report.js?v=e0534a4a36"
+  "./js/charts/availability.js": "./js/charts/availability.js?v=c7df127089",
+  "./js/charts/axes.js": "./js/charts/axes.js?v=c7df127089",
+  "./js/charts/bubble.js": "./js/charts/bubble.js?v=c7df127089",
+  "./js/charts/crossrun.js": "./js/charts/crossrun.js?v=c7df127089",
+  "./js/charts/histogram.js": "./js/charts/histogram.js?v=c7df127089",
+  "./js/charts/slate.js": "./js/charts/slate.js?v=c7df127089",
+  "./js/report.js": "./js/report.js?v=c7df127089"
  }
 }</script>
-  <script type="module" src="js/report.js?v=e0534a4a36"></script>
+  <script type="module" src="js/report.js?v=c7df127089"></script>
 </body>
 </html>
