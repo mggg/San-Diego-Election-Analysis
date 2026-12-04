@@ -650,6 +650,165 @@
           "label": "4"
         }
       ]
+    },
+    {
+      "_note": "The hybrid charter-amendment run under three POC turnout levels, both bloc models. High: every bloc at turnout 1. Average: the base charter runs (two-bloc POC 0.7; four-bloc BLK 0.9 / HIS 0.6 / AAPI 0.7). Low: two-bloc POC 0.35; four-bloc BLK 0.8 / HIS 0.4 / AAPI 0.4. White / WAIO turnout is 1 throughout. Hosted on the Average two-bloc run's slug, so the section renders before the High and Low runs exist; their buttons appear once they do. Average systems are listed first so the section opens on it; High is declared first so the effect tab measures against equal turnout.",
+      "slug": "city-charter-amendment-proposal-2-blocs",
+      "prose": "city-charter-turnout.md",
+      "title": "City Charter Amendment Proposal, POC Turnout",
+      "variant_label": "POC turnout",
+      "variants": [
+        {
+          "id": "high",
+          "label": "High"
+        },
+        {
+          "id": "average",
+          "label": "Average"
+        },
+        {
+          "id": "low",
+          "label": "Low"
+        }
+      ],
+      "variant_text": {
+        "axis": "POC Turnout",
+        "title": "POC Turnout",
+        "each": "each POC turnout level",
+        "base": "High turnout",
+        "empty": "No turnout runs to compare for this selection.",
+        "baseTip": "High: every bloc turns out at the same rate",
+        "tip": "{label} POC turnout",
+        "caption": "The baseline of zero is each voter model's average seats when every bloc turns out at the same rate (High). A point below it means lower POC turnout costs the group seats on average; above it, the group gains."
+      },
+      "systems": [
+        {
+          "run": "city-charter-amendment-proposal-2-blocs",
+          "system": "Combined",
+          "blocModel": "two",
+          "variant": "average",
+          "label": "9 IRV + 6 STV at large"
+        },
+        {
+          "run": "city-charter-amendment-proposal-2-blocs",
+          "system": "IRV",
+          "blocModel": "two",
+          "variant": "average",
+          "label": "9 X 1 IRV"
+        },
+        {
+          "run": "city-charter-amendment-proposal-2-blocs",
+          "system": "FASTSTV",
+          "blocModel": "two",
+          "variant": "average",
+          "label": "1 X 6 STV"
+        },
+        {
+          "run": "city-charter-amendment-proposal",
+          "system": "Combined",
+          "blocModel": "four",
+          "variant": "average",
+          "label": "9 IRV + 6 STV at large"
+        },
+        {
+          "run": "city-charter-amendment-proposal",
+          "system": "IRV",
+          "blocModel": "four",
+          "variant": "average",
+          "label": "9 X 1 IRV"
+        },
+        {
+          "run": "city-charter-amendment-proposal",
+          "system": "FASTSTV",
+          "blocModel": "four",
+          "variant": "average",
+          "label": "1 X 6 STV"
+        },
+        {
+          "run": "city-charter-amendment-proposal-2-blocs-full-turnout",
+          "system": "Combined",
+          "blocModel": "two",
+          "variant": "high",
+          "label": "9 IRV + 6 STV at large"
+        },
+        {
+          "run": "city-charter-amendment-proposal-2-blocs-full-turnout",
+          "system": "IRV",
+          "blocModel": "two",
+          "variant": "high",
+          "label": "9 X 1 IRV"
+        },
+        {
+          "run": "city-charter-amendment-proposal-2-blocs-full-turnout",
+          "system": "FASTSTV",
+          "blocModel": "two",
+          "variant": "high",
+          "label": "1 X 6 STV"
+        },
+        {
+          "run": "city-charter-amendment-proposal-full-turnout",
+          "system": "Combined",
+          "blocModel": "four",
+          "variant": "high",
+          "label": "9 IRV + 6 STV at large"
+        },
+        {
+          "run": "city-charter-amendment-proposal-full-turnout",
+          "system": "IRV",
+          "blocModel": "four",
+          "variant": "high",
+          "label": "9 X 1 IRV"
+        },
+        {
+          "run": "city-charter-amendment-proposal-full-turnout",
+          "system": "FASTSTV",
+          "blocModel": "four",
+          "variant": "high",
+          "label": "1 X 6 STV"
+        },
+        {
+          "run": "city-charter-amendment-proposal-2-blocs-very-low-poc-turnout",
+          "system": "Combined",
+          "blocModel": "two",
+          "variant": "low",
+          "label": "9 IRV + 6 STV at large"
+        },
+        {
+          "run": "city-charter-amendment-proposal-2-blocs-very-low-poc-turnout",
+          "system": "IRV",
+          "blocModel": "two",
+          "variant": "low",
+          "label": "9 X 1 IRV"
+        },
+        {
+          "run": "city-charter-amendment-proposal-2-blocs-very-low-poc-turnout",
+          "system": "FASTSTV",
+          "blocModel": "two",
+          "variant": "low",
+          "label": "1 X 6 STV"
+        },
+        {
+          "run": "city-charter-amendment-proposal-very-low-poc-turnout",
+          "system": "Combined",
+          "blocModel": "four",
+          "variant": "low",
+          "label": "9 IRV + 6 STV at large"
+        },
+        {
+          "run": "city-charter-amendment-proposal-very-low-poc-turnout",
+          "system": "IRV",
+          "blocModel": "four",
+          "variant": "low",
+          "label": "9 X 1 IRV"
+        },
+        {
+          "run": "city-charter-amendment-proposal-very-low-poc-turnout",
+          "system": "FASTSTV",
+          "blocModel": "four",
+          "variant": "low",
+          "label": "1 X 6 STV"
+        }
+      ]
     }
   ],
   "_prose_key_comment": "Each scenario names its write-up with \"prose\", a file in docs/prose/scenarios/ -- one file per scenario. The truncation and low-polarization scenarios are written separately for Basic and for the City Charter proposal, since each describes the configuration it was derived from. Two scenarios may still share a file by naming it twice; omit the key and a scenario falls back to <slug>.md.",

@@ -1,0 +1,1871 @@
+{
+ "boxes": [
+  {
+   "slate": "HIS",
+   "slateLabel": "HIS",
+   "slateVapShare": 0.2657385606624199,
+   "numDistricts": 1,
+   "winners": 6,
+   "restricted": false,
+   "ranks": [
+    {
+     "rank": 1,
+     "n": 50,
+     "q1": 26.5739,
+     "median": 26.5739,
+     "q3": 26.5739,
+     "low": 26.5739,
+     "high": 26.5739,
+     "mean": 26.5739,
+     "outliers": []
+    }
+   ],
+   "overallMean": 26.5739,
+   "plans": 50
+  },
+  {
+   "slate": "HIS",
+   "slateLabel": "HIS",
+   "slateVapShare": 0.2657385606624199,
+   "numDistricts": 1,
+   "winners": 6,
+   "restricted": true,
+   "ranks": [
+    {
+     "rank": 1,
+     "n": 46,
+     "q1": 26.5739,
+     "median": 26.5739,
+     "q3": 26.5739,
+     "low": 26.5739,
+     "high": 26.5739,
+     "mean": 26.5739,
+     "outliers": []
+    }
+   ],
+   "overallMean": 26.5739,
+   "plans": 46
+  },
+  {
+   "slate": "AAPI",
+   "slateLabel": "AAPI",
+   "slateVapShare": 0.20432553215884638,
+   "numDistricts": 1,
+   "winners": 6,
+   "restricted": false,
+   "ranks": [
+    {
+     "rank": 1,
+     "n": 50,
+     "q1": 20.4326,
+     "median": 20.4326,
+     "q3": 20.4326,
+     "low": 20.4326,
+     "high": 20.4326,
+     "mean": 20.4326,
+     "outliers": []
+    }
+   ],
+   "overallMean": 20.4326,
+   "plans": 50
+  },
+  {
+   "slate": "AAPI",
+   "slateLabel": "AAPI",
+   "slateVapShare": 0.20432553215884638,
+   "numDistricts": 1,
+   "winners": 6,
+   "restricted": true,
+   "ranks": [
+    {
+     "rank": 1,
+     "n": 37,
+     "q1": 20.4326,
+     "median": 20.4326,
+     "q3": 20.4326,
+     "low": 20.4326,
+     "high": 20.4326,
+     "mean": 20.4326,
+     "outliers": []
+    }
+   ],
+   "overallMean": 20.4326,
+   "plans": 37
+  },
+  {
+   "slate": "WAIO",
+   "slateLabel": "WAIO",
+   "slateVapShare": 0.4588409607434803,
+   "numDistricts": 1,
+   "winners": 6,
+   "restricted": false,
+   "ranks": [
+    {
+     "rank": 1,
+     "n": 50,
+     "q1": 45.8841,
+     "median": 45.8841,
+     "q3": 45.8841,
+     "low": 45.8841,
+     "high": 45.8841,
+     "mean": 45.8841,
+     "outliers": []
+    }
+   ],
+   "overallMean": 45.8841,
+   "plans": 50
+  },
+  {
+   "slate": "WAIO",
+   "slateLabel": "WAIO",
+   "slateVapShare": 0.4588409607434803,
+   "numDistricts": 1,
+   "winners": 6,
+   "restricted": true,
+   "ranks": [
+    {
+     "rank": 1,
+     "n": 50,
+     "q1": 45.8841,
+     "median": 45.8841,
+     "q3": 45.8841,
+     "low": 45.8841,
+     "high": 45.8841,
+     "mean": 45.8841,
+     "outliers": []
+    }
+   ],
+   "overallMean": 45.8841,
+   "plans": 50
+  },
+  {
+   "slate": "BLK",
+   "slateLabel": "BLK",
+   "slateVapShare": 0.07109494643525345,
+   "numDistricts": 1,
+   "winners": 6,
+   "restricted": false,
+   "ranks": [
+    {
+     "rank": 1,
+     "n": 50,
+     "q1": 7.1095,
+     "median": 7.1095,
+     "q3": 7.1095,
+     "low": 7.1095,
+     "high": 7.1095,
+     "mean": 7.1095,
+     "outliers": []
+    }
+   ],
+   "overallMean": 7.1095,
+   "plans": 50
+  },
+  {
+   "slate": "BLK",
+   "slateLabel": "BLK",
+   "slateVapShare": 0.07109494643525345,
+   "numDistricts": 1,
+   "winners": 6,
+   "restricted": true,
+   "ranks": [
+    {
+     "rank": 1,
+     "n": 7,
+     "q1": 7.1095,
+     "median": 7.1095,
+     "q3": 7.1095,
+     "low": 7.1095,
+     "high": 7.1095,
+     "mean": 7.1095,
+     "outliers": []
+    }
+   ],
+   "overallMean": 7.1095,
+   "plans": 7
+  },
+  {
+   "slate": "HIS",
+   "slateLabel": "HIS",
+   "slateVapShare": 0.2657385606624199,
+   "numDistricts": 9,
+   "winners": 1,
+   "restricted": false,
+   "ranks": [
+    {
+     "rank": 1,
+     "n": 50,
+     "q1": 9.243,
+     "median": 9.5207,
+     "q3": 9.6247,
+     "low": 8.811,
+     "high": 9.8474,
+     "mean": 9.4585,
+     "outliers": [
+      10.2087
+     ]
+    },
+    {
+     "rank": 2,
+     "n": 50,
+     "q1": 10.2929,
+     "median": 11.1923,
+     "q3": 11.5135,
+     "low": 9.8943,
+     "high": 12.9503,
+     "mean": 11.0353,
+     "outliers": []
+    },
+    {
+     "rank": 3,
+     "n": 50,
+     "q1": 11.9134,
+     "median": 12.7357,
+     "q3": 13.3803,
+     "low": 11.181,
+     "high": 14.8988,
+     "mean": 12.8873,
+     "outliers": [
+      15.6497,
+      15.737,
+      16.2139
+     ]
+    },
+    {
+     "rank": 4,
+     "n": 50,
+     "q1": 16.83,
+     "median": 17.5687,
+     "q3": 18.2835,
+     "low": 14.6532,
+     "high": 20.255,
+     "mean": 17.4069,
+     "outliers": [
+      13.3201,
+      14.3862,
+      20.8332
+     ]
+    },
+    {
+     "rank": 5,
+     "n": 50,
+     "q1": 18.9976,
+     "median": 19.8141,
+     "q3": 20.5004,
+     "low": 17.2861,
+     "high": 21.483,
+     "mean": 19.8288,
+     "outliers": [
+      22.776,
+      23.4292,
+      23.8213
+     ]
+    },
+    {
+     "rank": 6,
+     "n": 50,
+     "q1": 21.3317,
+     "median": 23.8231,
+     "q3": 26.9167,
+     "low": 19.2444,
+     "high": 32.1434,
+     "mean": 24.3214,
+     "outliers": []
+    },
+    {
+     "rank": 7,
+     "n": 50,
+     "q1": 35.4569,
+     "median": 36.1933,
+     "q3": 38.2655,
+     "low": 31.8317,
+     "high": 41.8724,
+     "mean": 36.3858,
+     "outliers": [
+      27.8314,
+      27.8396,
+      29.1504,
+      29.4133,
+      42.9858,
+      43.4353
+     ]
+    },
+    {
+     "rank": 8,
+     "n": 50,
+     "q1": 46.2332,
+     "median": 48.3382,
+     "q3": 49.0057,
+     "low": 42.4831,
+     "high": 52.5169,
+     "mean": 47.3515,
+     "outliers": [
+      39.6624,
+      40.8675,
+      41.2959,
+      41.646
+     ]
+    },
+    {
+     "rank": 9,
+     "n": 50,
+     "q1": 57.3188,
+     "median": 65.9732,
+     "q3": 68.7138,
+     "low": 52.7595,
+     "high": 72.5649,
+     "mean": 63.6646,
+     "outliers": []
+    }
+   ],
+   "overallMean": 26.9267,
+   "plans": 50
+  },
+  {
+   "slate": "HIS",
+   "slateLabel": "HIS",
+   "slateVapShare": 0.2657385606624199,
+   "numDistricts": 9,
+   "winners": 1,
+   "restricted": true,
+   "ranks": [
+    {
+     "rank": 1,
+     "n": 6,
+     "q1": 9.0408,
+     "median": 9.4107,
+     "q3": 9.5997,
+     "low": 8.811,
+     "high": 9.6639,
+     "mean": 9.3128,
+     "outliers": []
+    },
+    {
+     "rank": 2,
+     "n": 16,
+     "q1": 10.6251,
+     "median": 11.3349,
+     "q3": 11.5333,
+     "low": 10.1092,
+     "high": 12.8113,
+     "mean": 11.1688,
+     "outliers": []
+    },
+    {
+     "rank": 3,
+     "n": 8,
+     "q1": 11.9666,
+     "median": 12.3199,
+     "q3": 12.6505,
+     "low": 11.6985,
+     "high": 13.3514,
+     "mean": 12.775,
+     "outliers": [
+      16.2139
+     ]
+    },
+    {
+     "rank": 4,
+     "n": 21,
+     "q1": 17.086,
+     "median": 17.944,
+     "q3": 18.2997,
+     "low": 15.9306,
+     "high": 19.8046,
+     "mean": 17.5658,
+     "outliers": [
+      14.3862,
+      15.0047
+     ]
+    },
+    {
+     "rank": 5,
+     "n": 27,
+     "q1": 19.1198,
+     "median": 20.2545,
+     "q3": 20.622,
+     "low": 17.9533,
+     "high": 21.483,
+     "mean": 20.0829,
+     "outliers": [
+      23.8213
+     ]
+    },
+    {
+     "rank": 6,
+     "n": 34,
+     "q1": 21.6889,
+     "median": 25.582,
+     "q3": 27.7488,
+     "low": 19.5391,
+     "high": 32.1434,
+     "mean": 25.4008,
+     "outliers": []
+    },
+    {
+     "rank": 7,
+     "n": 50,
+     "q1": 35.4569,
+     "median": 36.1933,
+     "q3": 38.2655,
+     "low": 31.8317,
+     "high": 41.8724,
+     "mean": 36.3858,
+     "outliers": [
+      27.8314,
+      27.8396,
+      29.1504,
+      29.4133,
+      42.9858,
+      43.4353
+     ]
+    },
+    {
+     "rank": 8,
+     "n": 50,
+     "q1": 46.2332,
+     "median": 48.3382,
+     "q3": 49.0057,
+     "low": 42.4831,
+     "high": 52.5169,
+     "mean": 47.3515,
+     "outliers": [
+      39.6624,
+      40.8675,
+      41.2959,
+      41.646
+     ]
+    },
+    {
+     "rank": 9,
+     "n": 50,
+     "q1": 57.3188,
+     "median": 65.9732,
+     "q3": 68.7138,
+     "low": 52.7595,
+     "high": 72.5649,
+     "mean": 63.6646,
+     "outliers": []
+    }
+   ],
+   "overallMean": 36.1894,
+   "plans": 50
+  },
+  {
+   "slate": "AAPI",
+   "slateLabel": "AAPI",
+   "slateVapShare": 0.20432553215884638,
+   "numDistricts": 9,
+   "winners": 1,
+   "restricted": false,
+   "ranks": [
+    {
+     "rank": 1,
+     "n": 50,
+     "q1": 8.2415,
+     "median": 8.4279,
+     "q3": 8.8726,
+     "low": 7.5041,
+     "high": 9.5259,
+     "mean": 8.5856,
+     "outliers": [
+      9.8259,
+      9.9415,
+      11.162
+     ]
+    },
+    {
+     "rank": 2,
+     "n": 50,
+     "q1": 9.9065,
+     "median": 10.1018,
+     "q3": 10.4455,
+     "low": 9.1226,
+     "high": 11.2341,
+     "mean": 10.1684,
+     "outliers": [
+      8.3855,
+      8.6311,
+      11.334,
+      11.5864,
+      12.3297
+     ]
+    },
+    {
+     "rank": 3,
+     "n": 50,
+     "q1": 11.8557,
+     "median": 12.9091,
+     "q3": 13.6843,
+     "low": 9.8558,
+     "high": 15.4299,
+     "mean": 12.7386,
+     "outliers": []
+    },
+    {
+     "rank": 4,
+     "n": 50,
+     "q1": 14.8523,
+     "median": 15.4645,
+     "q3": 16.3573,
+     "low": 13.3492,
+     "high": 18.4923,
+     "mean": 15.6733,
+     "outliers": []
+    },
+    {
+     "rank": 5,
+     "n": 50,
+     "q1": 17.0251,
+     "median": 17.7866,
+     "q3": 18.5872,
+     "low": 14.8253,
+     "high": 20.546,
+     "mean": 17.8359,
+     "outliers": [
+      21.0845
+     ]
+    },
+    {
+     "rank": 6,
+     "n": 50,
+     "q1": 20.2542,
+     "median": 21.0449,
+     "q3": 22.4986,
+     "low": 18.6526,
+     "high": 24.7852,
+     "mean": 21.4091,
+     "outliers": [
+      26.191
+     ]
+    },
+    {
+     "rank": 7,
+     "n": 50,
+     "q1": 23.4992,
+     "median": 23.8525,
+     "q3": 25.2801,
+     "low": 22.0934,
+     "high": 27.7922,
+     "mean": 24.4195,
+     "outliers": [
+      31.4243
+     ]
+    },
+    {
+     "rank": 8,
+     "n": 50,
+     "q1": 31.2783,
+     "median": 31.5978,
+     "q3": 32.4303,
+     "low": 29.9032,
+     "high": 33.9464,
+     "mean": 32.0275,
+     "outliers": [
+      29.2586,
+      34.37,
+      35.524,
+      36.853,
+      37.1086
+     ]
+    },
+    {
+     "rank": 9,
+     "n": 50,
+     "q1": 42.0351,
+     "median": 43.3416,
+     "q3": 43.9582,
+     "low": 39.4233,
+     "high": 46.6469,
+     "mean": 42.9141,
+     "outliers": [
+      35.9961,
+      37.6355,
+      38.5135
+     ]
+    }
+   ],
+   "overallMean": 20.6413,
+   "plans": 50
+  },
+  {
+   "slate": "AAPI",
+   "slateLabel": "AAPI",
+   "slateVapShare": 0.20432553215884638,
+   "numDistricts": 9,
+   "winners": 1,
+   "restricted": true,
+   "ranks": [
+    {
+     "rank": 1,
+     "n": 6,
+     "q1": 8.2355,
+     "median": 8.4237,
+     "q3": 8.6037,
+     "low": 7.8985,
+     "high": 8.9287,
+     "mean": 8.4185,
+     "outliers": []
+    },
+    {
+     "rank": 2,
+     "n": 4,
+     "q1": 10.1426,
+     "median": 10.3445,
+     "q3": 10.5895,
+     "low": 9.9409,
+     "high": 10.9204,
+     "mean": 10.3876,
+     "outliers": []
+    },
+    {
+     "rank": 3,
+     "n": 13,
+     "q1": 13.3675,
+     "median": 13.509,
+     "q3": 14.4779,
+     "low": 12.8234,
+     "high": 15.1763,
+     "mean": 13.8188,
+     "outliers": []
+    },
+    {
+     "rank": 4,
+     "n": 17,
+     "q1": 14.8318,
+     "median": 15.98,
+     "q3": 16.8284,
+     "low": 14.0646,
+     "high": 18.1479,
+     "mean": 15.9548,
+     "outliers": []
+    },
+    {
+     "rank": 5,
+     "n": 21,
+     "q1": 17.4526,
+     "median": 17.9958,
+     "q3": 18.5911,
+     "low": 16.7008,
+     "high": 19.8361,
+     "mean": 18.0816,
+     "outliers": [
+      15.2667,
+      20.546
+     ]
+    },
+    {
+     "rank": 6,
+     "n": 24,
+     "q1": 20.1725,
+     "median": 21.5327,
+     "q3": 23.0172,
+     "low": 18.6526,
+     "high": 24.7852,
+     "mean": 21.6759,
+     "outliers": []
+    },
+    {
+     "rank": 7,
+     "n": 32,
+     "q1": 23.5045,
+     "median": 23.8284,
+     "q3": 25.6446,
+     "low": 22.0934,
+     "high": 27.7922,
+     "mean": 24.5611,
+     "outliers": [
+      31.4243
+     ]
+    },
+    {
+     "rank": 8,
+     "n": 42,
+     "q1": 31.3717,
+     "median": 31.6334,
+     "q3": 32.4799,
+     "low": 30.4163,
+     "high": 33.9464,
+     "mean": 32.1326,
+     "outliers": [
+      29.2586,
+      35.524,
+      36.853,
+      37.1086
+     ]
+    },
+    {
+     "rank": 9,
+     "n": 49,
+     "q1": 42.31,
+     "median": 43.3844,
+     "q3": 43.9646,
+     "low": 39.8623,
+     "high": 46.2727,
+     "mean": 42.9441,
+     "outliers": [
+      35.9961,
+      37.6355,
+      38.5135,
+      39.4233,
+      39.5913,
+      46.6469
+     ]
+    }
+   ],
+   "overallMean": 27.3205,
+   "plans": 50
+  },
+  {
+   "slate": "WAIO",
+   "slateLabel": "WAIO",
+   "slateVapShare": 0.4588409607434803,
+   "numDistricts": 9,
+   "winners": 1,
+   "restricted": false,
+   "ranks": [
+    {
+     "rank": 1,
+     "n": 50,
+     "q1": 10.725,
+     "median": 11.1738,
+     "q3": 11.6201,
+     "low": 9.5127,
+     "high": 12.7895,
+     "mean": 11.3653,
+     "outliers": [
+      13.8974,
+      15.0898,
+      15.2241
+     ]
+    },
+    {
+     "rank": 2,
+     "n": 50,
+     "q1": 15.3987,
+     "median": 17.6402,
+     "q3": 25.0897,
+     "low": 11.4011,
+     "high": 31.2809,
+     "mean": 20.0226,
+     "outliers": []
+    },
+    {
+     "rank": 3,
+     "n": 50,
+     "q1": 33.5279,
+     "median": 35.0329,
+     "q3": 40.0716,
+     "low": 28.7477,
+     "high": 44.4598,
+     "mean": 36.2584,
+     "outliers": []
+    },
+    {
+     "rank": 4,
+     "n": 50,
+     "q1": 40.5169,
+     "median": 41.3437,
+     "q3": 44.2574,
+     "low": 37.5132,
+     "high": 47.5789,
+     "mean": 42.4641,
+     "outliers": [
+      50.9825
+     ]
+    },
+    {
+     "rank": 5,
+     "n": 50,
+     "q1": 51.7112,
+     "median": 53.4661,
+     "q3": 55.0318,
+     "low": 47.71,
+     "high": 57.9174,
+     "mean": 53.0857,
+     "outliers": [
+      45.6478,
+      46.6449
+     ]
+    },
+    {
+     "rank": 6,
+     "n": 50,
+     "q1": 54.4463,
+     "median": 55.6257,
+     "q3": 56.7438,
+     "low": 52.1484,
+     "high": 58.8903,
+     "mean": 55.4901,
+     "outliers": [
+      48.7326
+     ]
+    },
+    {
+     "rank": 7,
+     "n": 50,
+     "q1": 55.9372,
+     "median": 56.8845,
+     "q3": 58.6128,
+     "low": 52.5933,
+     "high": 61.9856,
+     "mean": 57.251,
+     "outliers": []
+    },
+    {
+     "rank": 8,
+     "n": 50,
+     "q1": 60.764,
+     "median": 62.9753,
+     "q3": 64.7336,
+     "low": 56.9442,
+     "high": 67.8247,
+     "mean": 62.8207,
+     "outliers": []
+    },
+    {
+     "rank": 9,
+     "n": 50,
+     "q1": 65.9216,
+     "median": 67.9975,
+     "q3": 70.5861,
+     "low": 61.4687,
+     "high": 76.5856,
+     "mean": 68.3012,
+     "outliers": []
+    }
+   ],
+   "overallMean": 45.2288,
+   "plans": 50
+  },
+  {
+   "slate": "WAIO",
+   "slateLabel": "WAIO",
+   "slateVapShare": 0.4588409607434803,
+   "numDistricts": 9,
+   "winners": 1,
+   "restricted": true,
+   "ranks": [
+    {
+     "rank": 1,
+     "n": 9,
+     "q1": 10.4922,
+     "median": 10.92,
+     "q3": 11.2957,
+     "low": 9.5127,
+     "high": 11.2957,
+     "mean": 11.349,
+     "outliers": [
+      12.7895,
+      15.2241
+     ]
+    },
+    {
+     "rank": 2,
+     "n": 23,
+     "q1": 15.7341,
+     "median": 22.5416,
+     "q3": 25.2458,
+     "low": 13.2262,
+     "high": 31.2809,
+     "mean": 21.2548,
+     "outliers": []
+    },
+    {
+     "rank": 3,
+     "n": 49,
+     "q1": 33.6013,
+     "median": 35.0474,
+     "q3": 40.2551,
+     "low": 28.7477,
+     "high": 44.4598,
+     "mean": 36.3607,
+     "outliers": []
+    },
+    {
+     "rank": 4,
+     "n": 50,
+     "q1": 40.5169,
+     "median": 41.3437,
+     "q3": 44.2574,
+     "low": 37.5132,
+     "high": 47.5789,
+     "mean": 42.4641,
+     "outliers": [
+      50.9825
+     ]
+    },
+    {
+     "rank": 5,
+     "n": 50,
+     "q1": 51.7112,
+     "median": 53.4661,
+     "q3": 55.0318,
+     "low": 47.71,
+     "high": 57.9174,
+     "mean": 53.0857,
+     "outliers": [
+      45.6478,
+      46.6449
+     ]
+    },
+    {
+     "rank": 6,
+     "n": 50,
+     "q1": 54.4463,
+     "median": 55.6257,
+     "q3": 56.7438,
+     "low": 52.1484,
+     "high": 58.8903,
+     "mean": 55.4901,
+     "outliers": [
+      48.7326
+     ]
+    },
+    {
+     "rank": 7,
+     "n": 50,
+     "q1": 55.9372,
+     "median": 56.8845,
+     "q3": 58.6128,
+     "low": 52.5933,
+     "high": 61.9856,
+     "mean": 57.251,
+     "outliers": []
+    },
+    {
+     "rank": 8,
+     "n": 50,
+     "q1": 60.764,
+     "median": 62.9753,
+     "q3": 64.7336,
+     "low": 56.9442,
+     "high": 67.8247,
+     "mean": 62.8207,
+     "outliers": []
+    },
+    {
+     "rank": 9,
+     "n": 50,
+     "q1": 65.9216,
+     "median": 67.9975,
+     "q3": 70.5861,
+     "low": 61.4687,
+     "high": 76.5856,
+     "mean": 68.3012,
+     "outliers": []
+    }
+   ],
+   "overallMean": 50.7699,
+   "plans": 50
+  },
+  {
+   "slate": "BLK",
+   "slateLabel": "BLK",
+   "slateVapShare": 0.07109494643525345,
+   "numDistricts": 9,
+   "winners": 1,
+   "restricted": false,
+   "ranks": [
+    {
+     "rank": 1,
+     "n": 50,
+     "q1": 2.6206,
+     "median": 2.7009,
+     "q3": 2.9215,
+     "low": 2.387,
+     "high": 3.2411,
+     "mean": 2.7814,
+     "outliers": []
+    },
+    {
+     "rank": 2,
+     "n": 50,
+     "q1": 2.9559,
+     "median": 3.1867,
+     "q3": 3.2347,
+     "low": 2.6256,
+     "high": 3.5537,
+     "mean": 3.1613,
+     "outliers": [
+      4.0341,
+      4.1639
+     ]
+    },
+    {
+     "rank": 3,
+     "n": 50,
+     "q1": 3.6613,
+     "median": 3.9506,
+     "q3": 4.2353,
+     "low": 3.2058,
+     "high": 5.0022,
+     "mean": 3.9579,
+     "outliers": []
+    },
+    {
+     "rank": 4,
+     "n": 50,
+     "q1": 4.6161,
+     "median": 5.2568,
+     "q3": 5.6668,
+     "low": 3.7101,
+     "high": 6.3867,
+     "mean": 5.1618,
+     "outliers": []
+    },
+    {
+     "rank": 5,
+     "n": 50,
+     "q1": 6.0134,
+     "median": 6.3081,
+     "q3": 6.524,
+     "low": 5.3111,
+     "high": 7.0359,
+     "mean": 6.2242,
+     "outliers": [
+      4.8739,
+      5.1713
+     ]
+    },
+    {
+     "rank": 6,
+     "n": 50,
+     "q1": 6.6986,
+     "median": 6.9657,
+     "q3": 7.2125,
+     "low": 5.9474,
+     "high": 7.9495,
+     "mean": 6.9813,
+     "outliers": [
+      8.4783
+     ]
+    },
+    {
+     "rank": 7,
+     "n": 50,
+     "q1": 7.7572,
+     "median": 8.1817,
+     "q3": 8.7078,
+     "low": 7.325,
+     "high": 9.8515,
+     "mean": 8.2884,
+     "outliers": []
+    },
+    {
+     "rank": 8,
+     "n": 50,
+     "q1": 10.4658,
+     "median": 11.5743,
+     "q3": 12.5654,
+     "low": 8.9358,
+     "high": 14.4021,
+     "mean": 11.5056,
+     "outliers": []
+    },
+    {
+     "rank": 9,
+     "n": 50,
+     "q1": 16.5877,
+     "median": 16.753,
+     "q3": 17.2522,
+     "low": 15.9825,
+     "high": 18.0694,
+     "mean": 16.7668,
+     "outliers": [
+      13.3984,
+      14.9485,
+      15.1218,
+      15.4322
+     ]
+    }
+   ],
+   "overallMean": 7.2032,
+   "plans": 50
+  },
+  {
+   "slate": "BLK",
+   "slateLabel": "BLK",
+   "slateVapShare": 0.07109494643525345,
+   "numDistricts": 9,
+   "winners": 1,
+   "restricted": true,
+   "ranks": [
+    {
+     "rank": 3,
+     "n": 5,
+     "q1": 3.9311,
+     "median": 4.1592,
+     "q3": 4.2318,
+     "low": 3.8824,
+     "high": 4.2365,
+     "mean": 4.0882,
+     "outliers": []
+    },
+    {
+     "rank": 5,
+     "n": 5,
+     "q1": 6.3698,
+     "median": 6.5286,
+     "q3": 6.8637,
+     "low": 6.2907,
+     "high": 6.8757,
+     "mean": 6.5857,
+     "outliers": []
+    },
+    {
+     "rank": 6,
+     "n": 4,
+     "q1": 6.4221,
+     "median": 6.9459,
+     "q3": 7.6767,
+     "low": 6.2417,
+     "high": 8.4783,
+     "mean": 7.1529,
+     "outliers": []
+    },
+    {
+     "rank": 7,
+     "n": 1,
+     "q1": 8.1559,
+     "median": 8.1559,
+     "q3": 8.1559,
+     "low": 8.1559,
+     "high": 8.1559,
+     "mean": 8.1559,
+     "outliers": []
+    },
+    {
+     "rank": 8,
+     "n": 11,
+     "q1": 10.8019,
+     "median": 11.3473,
+     "q3": 12.7373,
+     "low": 9.2486,
+     "high": 14.4021,
+     "mean": 11.8145,
+     "outliers": []
+    },
+    {
+     "rank": 9,
+     "n": 30,
+     "q1": 16.3553,
+     "median": 16.7957,
+     "q3": 17.221,
+     "low": 15.4322,
+     "high": 17.966,
+     "mean": 16.7833,
+     "outliers": [
+      14.9485
+     ]
+    }
+   ],
+   "overallMean": 12.9214,
+   "plans": 40
+  }
+ ],
+ "colors": [
+  {
+   "slate": "HIS",
+   "slateLabel": "HIS",
+   "slateVapShare": 0.2657385606624199,
+   "numDistricts": 1,
+   "winners": 6,
+   "metric": "availability",
+   "label": "Avg. HIS candidates per district",
+   "format": "count",
+   "zeroLabel": "No HIS candidate at this rank",
+   "restricted": false,
+   "values": [
+    {
+     "rank": 1,
+     "value": 2.5,
+     "candidates": 125,
+     "districts": 50
+    }
+   ]
+  },
+  {
+   "slate": "HIS",
+   "slateLabel": "HIS",
+   "slateVapShare": 0.2657385606624199,
+   "numDistricts": 1,
+   "winners": 6,
+   "metric": "winRate",
+   "system": "FASTSTV",
+   "systemLabel": "1 X 6 STV",
+   "label": "Win rate",
+   "format": "percent",
+   "zeroLabel": "No HIS winner at this rank",
+   "restricted": true,
+   "values": [
+    {
+     "rank": 1,
+     "value": 100.0,
+     "won": 2300,
+     "contests": 2300
+    }
+   ]
+  },
+  {
+   "slate": "AAPI",
+   "slateLabel": "AAPI",
+   "slateVapShare": 0.20432553215884638,
+   "numDistricts": 1,
+   "winners": 6,
+   "metric": "availability",
+   "label": "Avg. AAPI candidates per district",
+   "format": "count",
+   "zeroLabel": "No AAPI candidate at this rank",
+   "restricted": false,
+   "values": [
+    {
+     "rank": 1,
+     "value": 1.58,
+     "candidates": 79,
+     "districts": 50
+    }
+   ]
+  },
+  {
+   "slate": "AAPI",
+   "slateLabel": "AAPI",
+   "slateVapShare": 0.20432553215884638,
+   "numDistricts": 1,
+   "winners": 6,
+   "metric": "winRate",
+   "system": "FASTSTV",
+   "systemLabel": "1 X 6 STV",
+   "label": "Win rate",
+   "format": "percent",
+   "zeroLabel": "No AAPI winner at this rank",
+   "restricted": true,
+   "values": [
+    {
+     "rank": 1,
+     "value": 100.0,
+     "won": 1850,
+     "contests": 1850
+    }
+   ]
+  },
+  {
+   "slate": "WAIO",
+   "slateLabel": "WAIO",
+   "slateVapShare": 0.4588409607434803,
+   "numDistricts": 1,
+   "winners": 6,
+   "metric": "availability",
+   "label": "Avg. WAIO candidates per district",
+   "format": "count",
+   "zeroLabel": "No WAIO candidate at this rank",
+   "restricted": false,
+   "values": [
+    {
+     "rank": 1,
+     "value": 8.04,
+     "candidates": 402,
+     "districts": 50
+    }
+   ]
+  },
+  {
+   "slate": "WAIO",
+   "slateLabel": "WAIO",
+   "slateVapShare": 0.4588409607434803,
+   "numDistricts": 1,
+   "winners": 6,
+   "metric": "winRate",
+   "system": "FASTSTV",
+   "systemLabel": "1 X 6 STV",
+   "label": "Win rate",
+   "format": "percent",
+   "zeroLabel": "No WAIO winner at this rank",
+   "restricted": true,
+   "values": [
+    {
+     "rank": 1,
+     "value": 100.0,
+     "won": 2500,
+     "contests": 2500
+    }
+   ]
+  },
+  {
+   "slate": "BLK",
+   "slateLabel": "BLK",
+   "slateVapShare": 0.07109494643525345,
+   "numDistricts": 1,
+   "winners": 6,
+   "metric": "availability",
+   "label": "Avg. BLK candidates per district",
+   "format": "count",
+   "zeroLabel": "No BLK candidate at this rank",
+   "restricted": false,
+   "values": [
+    {
+     "rank": 1,
+     "value": 0.14,
+     "candidates": 7,
+     "districts": 50
+    }
+   ]
+  },
+  {
+   "slate": "BLK",
+   "slateLabel": "BLK",
+   "slateVapShare": 0.07109494643525345,
+   "numDistricts": 1,
+   "winners": 6,
+   "metric": "winRate",
+   "system": "FASTSTV",
+   "systemLabel": "1 X 6 STV",
+   "label": "Win rate",
+   "format": "percent",
+   "zeroLabel": "No BLK winner at this rank",
+   "restricted": true,
+   "values": [
+    {
+     "rank": 1,
+     "value": 64.2857,
+     "won": 225,
+     "contests": 350
+    }
+   ]
+  },
+  {
+   "slate": "HIS",
+   "slateLabel": "HIS",
+   "slateVapShare": 0.2657385606624199,
+   "numDistricts": 9,
+   "winners": 1,
+   "metric": "availability",
+   "label": "Avg. HIS candidates per district",
+   "format": "count",
+   "zeroLabel": "No HIS candidate at this rank",
+   "restricted": false,
+   "values": [
+    {
+     "rank": 1,
+     "value": 0.12,
+     "candidates": 6,
+     "districts": 50
+    },
+    {
+     "rank": 2,
+     "value": 0.34,
+     "candidates": 17,
+     "districts": 50
+    },
+    {
+     "rank": 3,
+     "value": 0.18,
+     "candidates": 9,
+     "districts": 50
+    },
+    {
+     "rank": 4,
+     "value": 0.58,
+     "candidates": 29,
+     "districts": 50
+    },
+    {
+     "rank": 5,
+     "value": 0.78,
+     "candidates": 39,
+     "districts": 50
+    },
+    {
+     "rank": 6,
+     "value": 1.1,
+     "candidates": 55,
+     "districts": 50
+    },
+    {
+     "rank": 7,
+     "value": 3.3,
+     "candidates": 165,
+     "districts": 50
+    },
+    {
+     "rank": 8,
+     "value": 4.8,
+     "candidates": 240,
+     "districts": 50
+    },
+    {
+     "rank": 9,
+     "value": 6.0,
+     "candidates": 300,
+     "districts": 50
+    }
+   ]
+  },
+  {
+   "slate": "HIS",
+   "slateLabel": "HIS",
+   "slateVapShare": 0.2657385606624199,
+   "numDistricts": 9,
+   "winners": 1,
+   "metric": "winRate",
+   "system": "IRV",
+   "systemLabel": "9 X 1 IRV",
+   "label": "Win rate",
+   "format": "percent",
+   "zeroLabel": "No HIS winner at this rank",
+   "restricted": true,
+   "values": [
+    {
+     "rank": 1,
+     "value": 0.0,
+     "won": 0,
+     "contests": 300
+    },
+    {
+     "rank": 2,
+     "value": 0.0,
+     "won": 0,
+     "contests": 800
+    },
+    {
+     "rank": 3,
+     "value": 0.0,
+     "won": 0,
+     "contests": 400
+    },
+    {
+     "rank": 4,
+     "value": 0.1905,
+     "won": 2,
+     "contests": 1050
+    },
+    {
+     "rank": 5,
+     "value": 0.2222,
+     "won": 3,
+     "contests": 1350
+    },
+    {
+     "rank": 6,
+     "value": 2.5882,
+     "won": 44,
+     "contests": 1700
+    },
+    {
+     "rank": 7,
+     "value": 25.08,
+     "won": 627,
+     "contests": 2500
+    },
+    {
+     "rank": 8,
+     "value": 72.44,
+     "won": 1811,
+     "contests": 2500
+    },
+    {
+     "rank": 9,
+     "value": 96.92,
+     "won": 2423,
+     "contests": 2500
+    }
+   ]
+  },
+  {
+   "slate": "AAPI",
+   "slateLabel": "AAPI",
+   "slateVapShare": 0.20432553215884638,
+   "numDistricts": 9,
+   "winners": 1,
+   "metric": "availability",
+   "label": "Avg. AAPI candidates per district",
+   "format": "count",
+   "zeroLabel": "No AAPI candidate at this rank",
+   "restricted": false,
+   "values": [
+    {
+     "rank": 1,
+     "value": 0.14,
+     "candidates": 7,
+     "districts": 50
+    },
+    {
+     "rank": 2,
+     "value": 0.12,
+     "candidates": 6,
+     "districts": 50
+    },
+    {
+     "rank": 3,
+     "value": 0.3,
+     "candidates": 15,
+     "districts": 50
+    },
+    {
+     "rank": 4,
+     "value": 0.38,
+     "candidates": 19,
+     "districts": 50
+    },
+    {
+     "rank": 5,
+     "value": 0.64,
+     "candidates": 32,
+     "districts": 50
+    },
+    {
+     "rank": 6,
+     "value": 0.8,
+     "candidates": 40,
+     "districts": 50
+    },
+    {
+     "rank": 7,
+     "value": 1.06,
+     "candidates": 53,
+     "districts": 50
+    },
+    {
+     "rank": 8,
+     "value": 1.7,
+     "candidates": 85,
+     "districts": 50
+    },
+    {
+     "rank": 9,
+     "value": 3.4,
+     "candidates": 170,
+     "districts": 50
+    }
+   ]
+  },
+  {
+   "slate": "AAPI",
+   "slateLabel": "AAPI",
+   "slateVapShare": 0.20432553215884638,
+   "numDistricts": 9,
+   "winners": 1,
+   "metric": "winRate",
+   "system": "IRV",
+   "systemLabel": "9 X 1 IRV",
+   "label": "Win rate",
+   "format": "percent",
+   "zeroLabel": "No AAPI winner at this rank",
+   "restricted": true,
+   "values": [
+    {
+     "rank": 1,
+     "value": 0.0,
+     "won": 0,
+     "contests": 300
+    },
+    {
+     "rank": 2,
+     "value": 0.0,
+     "won": 0,
+     "contests": 200
+    },
+    {
+     "rank": 3,
+     "value": 8.7692,
+     "won": 57,
+     "contests": 650
+    },
+    {
+     "rank": 4,
+     "value": 18.5882,
+     "won": 158,
+     "contests": 850
+    },
+    {
+     "rank": 5,
+     "value": 15.3333,
+     "won": 161,
+     "contests": 1050
+    },
+    {
+     "rank": 6,
+     "value": 10.5833,
+     "won": 127,
+     "contests": 1200
+    },
+    {
+     "rank": 7,
+     "value": 16.5,
+     "won": 264,
+     "contests": 1600
+    },
+    {
+     "rank": 8,
+     "value": 21.1429,
+     "won": 444,
+     "contests": 2100
+    },
+    {
+     "rank": 9,
+     "value": 50.3265,
+     "won": 1233,
+     "contests": 2450
+    }
+   ]
+  },
+  {
+   "slate": "WAIO",
+   "slateLabel": "WAIO",
+   "slateVapShare": 0.4588409607434803,
+   "numDistricts": 9,
+   "winners": 1,
+   "metric": "availability",
+   "label": "Avg. WAIO candidates per district",
+   "format": "count",
+   "zeroLabel": "No WAIO candidate at this rank",
+   "restricted": false,
+   "values": [
+    {
+     "rank": 1,
+     "value": 0.2,
+     "candidates": 10,
+     "districts": 50
+    },
+    {
+     "rank": 2,
+     "value": 0.64,
+     "candidates": 32,
+     "districts": 50
+    },
+    {
+     "rank": 3,
+     "value": 2.94,
+     "candidates": 147,
+     "districts": 50
+    },
+    {
+     "rank": 4,
+     "value": 3.8,
+     "candidates": 190,
+     "districts": 50
+    },
+    {
+     "rank": 5,
+     "value": 5.2,
+     "candidates": 260,
+     "districts": 50
+    },
+    {
+     "rank": 6,
+     "value": 5.76,
+     "candidates": 288,
+     "districts": 50
+    },
+    {
+     "rank": 7,
+     "value": 5.44,
+     "candidates": 272,
+     "districts": 50
+    },
+    {
+     "rank": 8,
+     "value": 6.06,
+     "candidates": 303,
+     "districts": 50
+    },
+    {
+     "rank": 9,
+     "value": 6.38,
+     "candidates": 319,
+     "districts": 50
+    }
+   ]
+  },
+  {
+   "slate": "WAIO",
+   "slateLabel": "WAIO",
+   "slateVapShare": 0.4588409607434803,
+   "numDistricts": 9,
+   "winners": 1,
+   "metric": "winRate",
+   "system": "IRV",
+   "systemLabel": "9 X 1 IRV",
+   "label": "Win rate",
+   "format": "percent",
+   "zeroLabel": "No WAIO winner at this rank",
+   "restricted": true,
+   "values": [
+    {
+     "rank": 1,
+     "value": 19.3333,
+     "won": 87,
+     "contests": 450
+    },
+    {
+     "rank": 2,
+     "value": 14.3478,
+     "won": 165,
+     "contests": 1150
+    },
+    {
+     "rank": 3,
+     "value": 65.7143,
+     "won": 1610,
+     "contests": 2450
+    },
+    {
+     "rank": 4,
+     "value": 56.76,
+     "won": 1419,
+     "contests": 2500
+    },
+    {
+     "rank": 5,
+     "value": 90.72,
+     "won": 2268,
+     "contests": 2500
+    },
+    {
+     "rank": 6,
+     "value": 85.84,
+     "won": 2146,
+     "contests": 2500
+    },
+    {
+     "rank": 7,
+     "value": 93.52,
+     "won": 2338,
+     "contests": 2500
+    },
+    {
+     "rank": 8,
+     "value": 97.56,
+     "won": 2439,
+     "contests": 2500
+    },
+    {
+     "rank": 9,
+     "value": 98.92,
+     "won": 2473,
+     "contests": 2500
+    }
+   ]
+  },
+  {
+   "slate": "BLK",
+   "slateLabel": "BLK",
+   "slateVapShare": 0.07109494643525345,
+   "numDistricts": 9,
+   "winners": 1,
+   "metric": "availability",
+   "label": "Avg. BLK candidates per district",
+   "format": "count",
+   "zeroLabel": "No BLK candidate at this rank",
+   "restricted": false,
+   "values": [
+    {
+     "rank": 1,
+     "value": 0.0,
+     "candidates": 0,
+     "districts": 50
+    },
+    {
+     "rank": 2,
+     "value": 0.0,
+     "candidates": 0,
+     "districts": 50
+    },
+    {
+     "rank": 3,
+     "value": 0.12,
+     "candidates": 6,
+     "districts": 50
+    },
+    {
+     "rank": 4,
+     "value": 0.0,
+     "candidates": 0,
+     "districts": 50
+    },
+    {
+     "rank": 5,
+     "value": 0.14,
+     "candidates": 7,
+     "districts": 50
+    },
+    {
+     "rank": 6,
+     "value": 0.08,
+     "candidates": 4,
+     "districts": 50
+    },
+    {
+     "rank": 7,
+     "value": 0.02,
+     "candidates": 1,
+     "districts": 50
+    },
+    {
+     "rank": 8,
+     "value": 0.24,
+     "candidates": 12,
+     "districts": 50
+    },
+    {
+     "rank": 9,
+     "value": 0.78,
+     "candidates": 39,
+     "districts": 50
+    }
+   ]
+  },
+  {
+   "slate": "BLK",
+   "slateLabel": "BLK",
+   "slateVapShare": 0.07109494643525345,
+   "numDistricts": 9,
+   "winners": 1,
+   "metric": "winRate",
+   "system": "IRV",
+   "systemLabel": "9 X 1 IRV",
+   "label": "Win rate",
+   "format": "percent",
+   "zeroLabel": "No BLK winner at this rank",
+   "restricted": true,
+   "values": [
+    {
+     "rank": 3,
+     "value": 0.0,
+     "won": 0,
+     "contests": 250
+    },
+    {
+     "rank": 5,
+     "value": 0.4,
+     "won": 1,
+     "contests": 250
+    },
+    {
+     "rank": 6,
+     "value": 0.0,
+     "won": 0,
+     "contests": 200
+    },
+    {
+     "rank": 7,
+     "value": 0.0,
+     "won": 0,
+     "contests": 50
+    },
+    {
+     "rank": 8,
+     "value": 0.0,
+     "won": 0,
+     "contests": 550
+    },
+    {
+     "rank": 9,
+     "value": 13.3333,
+     "won": 200,
+     "contests": 1500
+    }
+   ]
+  }
+ ]
+}

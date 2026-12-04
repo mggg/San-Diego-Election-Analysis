@@ -384,13 +384,31 @@ const INDEX_MODES = [
   { id: 'proportional', label: 'View by Seats' },
 ];
 
+/*
+ * The chart's wording. These defaults are the ballot-length section's; a section
+ * comparing some other setting across variants (turnout, say) overrides them
+ * with its outline's `variant_text`. `{label}` in `tip` is the variant's label.
+ */
+const INDEX_TEXT = {
+  title: 'Ballot Length Limit',
+  each: 'each ballot length limit',
+  base: 'Unlimited',
+  empty: 'No ballot-length runs to compare for this selection.',
+  baseTip: 'Unlimited: voters may rank every candidate',
+  tip: 'Ballot length limit: rank at most {label}',
+  caption: 'The baseline of zero is each voter model\'s average seats with no restriction '
+    + 'to ballot length -- voters may rank every candidate. A point above it means that '
+    + 'ballot length limit gives the group more seats on average; below it, fewer.',
+};
+
 export function renderCapIndex(container, manifest, spec) {
   const {
     variants, series, current, slate, system, onSelect, axisLabel,
     mode = 'baseline', onModeChange, proportionalSeats,
   } = spec;
+  const text = { ...INDEX_TEXT, ...(spec.text || {}) };
   if (!series.length || variants.length < 2) {
-    emptyState(container, 'No ballot-length runs to compare for this selection.');
+    emptyState(container, text.empty);
     return;
   }
   clearEmptyState(container);
@@ -457,16 +475,16 @@ export function renderCapIndex(container, manifest, spec) {
   const svg = ensure(container, 'svg', 'cap-index')
     .attr('viewBox', `0 0 ${width} ${height}`)
     .attr('role', 'img')
-    .attr('aria-label', `${slate.label} seats under each ballot length limit, relative to `
-      + `${vsProportional ? 'proportionality' : 'Unlimited'}, ${system.label}`);
+    .attr('aria-label', `${slate.label} seats under ${text.each}, relative to `
+      + `${vsProportional ? 'proportionality' : text.base}, ${system.label}`);
   svg.style('max-width', `${width * 1.6}px`).style('margin', '0 auto');
   const panel = ensure(svg, 'g', 'panel').attr('transform', `translate(${margin.left},${margin.top})`);
 
   ensure(panel, 'text', 'panel-title')
     .attr('x', innerWidth / 2).attr('y', -24).attr('text-anchor', 'middle')
     .text(vsProportional
-      ? `Average ${slate.label} Seats Won by Ballot Length Limit, Compared to Proportionality`
-      : `Difference in Average ${slate.label} Seats Won by Ballot Length Limit`);
+      ? `Average ${slate.label} Seats Won by ${text.title}, Compared to Proportionality`
+      : `Difference in Average ${slate.label} Seats Won by ${text.title}`);
   // The voting system on show, as a subtitle under the title.
   ensure(panel, 'text', 'panel-subtitle')
     .attr('class', 'panel-subtitle axis-label')
@@ -581,8 +599,8 @@ export function renderCapIndex(container, manifest, spec) {
     .style('cursor', 'pointer')
     .on('mousemove', (event, v) => {
       // Just the limit and each model's average seats there.
-      const head = v.id === variants[0].id ? 'Unlimited: voters may rank every candidate'
-        : `Ballot length limit: rank at most ${v.label}`;
+      const head = v.id === variants[0].id ? text.baseTip
+        : text.tip.replace('{label}', v.label);
       const rows = series.map((s) => {
         const p = s.points.find((q) => q.variant === v.id);
         if (!p) return '';
@@ -620,7 +638,5 @@ export function renderCapIndex(container, manifest, spec) {
     .style('text-align', 'center').style('font-style', 'italic')
     .style('font-family', '"Source Sans Pro", sans-serif')
     .style('font-size', '.72rem').style('color', 'var(--sd-gray)')
-    .text(`The baseline of zero is each voter model's average seats with no restriction `
-      + 'to ballot length -- voters may rank every candidate. A point above it means that '
-      + 'ballot length limit gives the group more seats on average; below it, fewer.');
+    .text(text.caption);
 }
