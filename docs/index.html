@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+"
         crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="css/report.css?v=c7df127089">
+  <link rel="stylesheet" href="css/report.css?v=61672d4048">
 </head>
 
 <body data-bs-spy="scroll" data-bs-target="#toc-nav" data-bs-offset="90" tabindex="0">
@@ -31,6 +31,7 @@
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#executive-summary">Executive Summary</a></li>
           <li class="nav-item"><a class="nav-link" href="#abstract">Abstract</a></li>
           <li class="nav-item"><a class="nav-link" href="#background">Background</a></li>
           <li class="nav-item"><a class="nav-link" href="#methodology">Methodology</a></li>
@@ -54,6 +55,7 @@
     <div class="row">
       <div class="col-lg-2 d-none d-lg-block">
         <nav id="toc-nav" class="toc nav flex-column">
+          <a class="nav-link" href="#executive-summary">Executive Summary</a>
           <a class="nav-link" href="#abstract">Abstract</a>
           <a class="nav-link" href="#background">Background</a>
           <a class="nav-link" href="#methodology">Methodology</a>
@@ -73,6 +75,34 @@
       </div>
 
       <main class="col-lg-10">
+        <section id="executive-summary" class="prose mb-5">
+          <h2>Executive Summary</h2>
+          <p>San Diego elects its nine city councilmembers from single-member districts, using a June primary and a November runoff between the top two candidates. Under this system, Black voters have been represented on the Council in the last three elections holding one seat, in line with their 7.1% share of the voting-age population. Asian residents make up 20.4% of the voting-age population, which corresponds to roughly two of nine seats, yet Asian-prefered candidates have typically occupied only one. The MGGG team worked to evaluate how different electoral system for electing the Council can improve proportionality for minority groups.</p>
+<p>The team built a simulation process framework that generated district maps, modeled how voters might rank candidates, and ran thousands of elections under each electoral system. The analysis focused on a proposed City Charter amendment that would keep nine districts, add six citywide seats, and let voters rank candidates in order of preference. Across 50 district plans, 25 repetitions of each, the simulations produced 1250 elections for each three models of voter behavior. Under the proposal, minority groups gained seats and they are close to their proportionality. In a two-group model, POC won an average of 7.2 of 15 seats against a proportional share of 8.4. In a four-group model, Asian voters won an average of 1.4 seats against a proportional share of 3.1, and Black voters won an average of 0.2 seats against a proportional share of 1.1. The six citywide seats came close to each group's population share, while the nine districts explained most of the shortfall. Ballot-length limits make no difference, on average results changed by 0.05 seats or less.</p>
+<p>Together, these findings show that the proposed amendment would likely move representation toward proportionality, mainly through the citywide seats. The report provides an interactive tool that lets readers compare electoral systems, voter behaviors, and ballot limits.</p>
+<table>
+<thead>
+<tr>
+  <th>Electoral System</th>
+  <th>Two-bloc POC mean (proportional share)</th>
+  <th>Four-bloc BLK mean (proportional share)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>9x1 IRV</td>
+  <td>4.1 (5.1)</td>
+  <td>0.1 (0.6)</td>
+</tr>
+<tr>
+  <td>1x6 STV</td>
+  <td>3.1 (3.4)</td>
+  <td>0.1 (0.4)</td>
+</tr>
+</tbody>
+</table>
+
+        </section>
         <section id="abstract" class="prose mb-5">
           <h2>Abstract</h2>
           <p>We analyze geography, demographics, and voting patterns in San Diego, CA in order to compare
@@ -648,7 +678,7 @@ $$</div>
     <div class="container-xl text-center">
       <p class="mb-1">Data and Democracy Research Initiative — San Diego City Council Election Analysis</p>
       <p class="mb-1"><a href="https://github.com/mggg/San-Diego-Election-Analysis" target="_blank" rel="noopener">View the repository on GitHub</a></p>
-      <p class="generated mb-0">Generated 2026-12-01T16:41:07+00:00</p>
+      <p class="generated mb-0">Generated 2026-12-04T16:32:34+00:00</p>
     </div>
   </footer>
 
@@ -681,15 +711,15 @@ $$</div>
 
   <script type="importmap">{
  "imports": {
-  "./js/charts/availability.js": "./js/charts/availability.js?v=c7df127089",
-  "./js/charts/axes.js": "./js/charts/axes.js?v=c7df127089",
-  "./js/charts/bubble.js": "./js/charts/bubble.js?v=c7df127089",
-  "./js/charts/crossrun.js": "./js/charts/crossrun.js?v=c7df127089",
-  "./js/charts/histogram.js": "./js/charts/histogram.js?v=c7df127089",
-  "./js/charts/slate.js": "./js/charts/slate.js?v=c7df127089",
-  "./js/report.js": "./js/report.js?v=c7df127089"
+  "./js/charts/availability.js": "./js/charts/availability.js?v=61672d4048",
+  "./js/charts/axes.js": "./js/charts/axes.js?v=61672d4048",
+  "./js/charts/bubble.js": "./js/charts/bubble.js?v=61672d4048",
+  "./js/charts/crossrun.js": "./js/charts/crossrun.js?v=61672d4048",
+  "./js/charts/histogram.js": "./js/charts/histogram.js?v=61672d4048",
+  "./js/charts/slate.js": "./js/charts/slate.js?v=61672d4048",
+  "./js/report.js": "./js/report.js?v=61672d4048"
  }
 }</script>
-  <script type="module" src="js/report.js?v=c7df127089"></script>
+  <script type="module" src="js/report.js?v=61672d4048"></script>
 </body>
 </html>
