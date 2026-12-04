@@ -2,6 +2,9 @@
   "_comment": "The published report's outline: which sections and scenarios docs/index.html renders, and in what order. Hand-edited -- nothing generates or rewrites this file. manifest.json stays complete and is not affected by anything here; this only decides what the page shows.",
   "_prose_comment": "Prose sections, in page order. 'file' is relative to docs/prose/. A missing or empty file renders as a placeholder rather than breaking the build, so a section can be listed before it is written.",
   "prose_sections": [
+    { "id": "executive-summary", 
+    "file": "executive-summary.md", 
+    "title": "Executive Summary" },
     {
       "id": "abstract",
       "file": "abstract.md",
